@@ -8,7 +8,10 @@ body {
     overflow: hidden;
     background: #000;
     color: #fff;
-    font-family: 'Segoe UI', 'Roboto', sans-serif;
+    background: #000;
+    color: #fff;
+    font-family: var(--font-family);
+    /* 15. Consistência de fonte */
     height: 100vh;
     width: 100vw;
 }
@@ -112,12 +115,15 @@ body {
     display: block;
 }
 
-.slide iframe {
+.slide iframe,
+.yt-player-container {
     width: 100%;
     height: 100%;
     border: none;
     background: #000;
     display: block;
+    pointer-events: none;
+    /* Evita interação acidental na TV */
 }
 
 /* Placeholder Slide */
@@ -301,9 +307,33 @@ body {
     border-top: 2px solid #333;
 }
 
-marquee {
+/* 6. Marquee Replacement */
+.marquee-container {
     width: 100%;
-    line-height: 60px;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    height: 60px;
+    display: flex;
+    align-items: center;
+}
+
+.marquee-content {
+    display: inline-block;
+    padding-left: 100%;
+    animation: marquee-scroll 20s linear infinite;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+@keyframes marquee-scroll {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(-100%, 0);
+    }
 }
 
 /* Responsive adjustments for smaller screens */

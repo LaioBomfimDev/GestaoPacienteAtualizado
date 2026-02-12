@@ -11,7 +11,8 @@
 .sidebar {
     width: 260px;
     background: var(--sidebar-bg);
-    color: var(--text-white);
+    color: var(--text-light);
+    /* 1. Contrast Fix */
     display: flex;
     flex-direction: column;
     position: fixed;
@@ -74,6 +75,12 @@
     text-align: left;
 }
 
+/* 12. Focus-visible for a11y */
+.nav-item:focus-visible {
+    outline: 2px solid var(--primary-light);
+    outline-offset: -2px;
+}
+
 .nav-item:hover {
     background: var(--sidebar-hover);
     color: var(--text-white);
@@ -131,6 +138,19 @@
 /* Sections */
 .section {
     display: none;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .section.active {
@@ -197,6 +217,12 @@
     gap: 16px;
 }
 
+/* 16. Removed duplicate .stat-card styles. Using definition from common.css */
+
+.fila-card:hover {
+    box-shadow: var(--shadow-md);
+}
+
 .fila-card {
     background: var(--card-bg);
     border: 1px solid var(--border-color);
@@ -206,10 +232,6 @@
     align-items: center;
     gap: 20px;
     transition: all 0.2s;
-}
-
-.fila-card:hover {
-    box-shadow: var(--shadow-md);
 }
 
 .fila-card .fila-senha {
@@ -369,10 +391,13 @@
 
 .bar-chart {
     display: flex;
+    justify-content: space-around;
     align-items: flex-end;
-    gap: 20px;
-    height: 240px;
-    padding: 16px 0;
+    height: 220px;
+    padding: 20px 10px;
+    background-image: linear-gradient(to top, var(--bg-body) 1px, transparent 1px);
+    background-size: 100% 40px;
+    border-bottom: 1px solid var(--border-color);
     position: relative;
 }
 
@@ -405,15 +430,13 @@
 
 .bar-item .bar {
     width: 100%;
-    max-width: 52px;
+    max-width: 48px;
     background: linear-gradient(180deg, var(--primary) 0%, #8B5CF6 100%);
-    border-radius: 8px 8px 4px 4px;
-    min-height: 4px;
-    transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-        box-shadow 0.3s ease,
-        transform 0.3s ease;
-    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15);
-    cursor: default;
+    border-radius: 100px 100px 12px 12px;
+    min-height: 6px;
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2);
+    cursor: pointer;
 }
 
 .bar-item:hover .bar {
@@ -492,6 +515,15 @@
     font-weight: 800;
     color: var(--text-primary);
     letter-spacing: -0.01em;
+}
+
+.stat-card .stat-value {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 4px;
 }
 
 /* Mobile sidebar toggle */

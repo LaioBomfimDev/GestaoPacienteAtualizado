@@ -28,6 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
     loadSlides();    // Carrega os slides do carrossel
     startClock();    // Inicia o relógio
     setupSocket();   // Configura eventos do Socket.IO
+    initYoutubeApi(); // Inicializa API do YouTube
 
     // Habilita áudio e síntese de voz após o primeiro clique do usuário
     // (necessário por política de autoplay dos navegadores modernos)
@@ -343,6 +344,9 @@ async function loadSlides() {
             return;
         }
 
+        // Limpa players do YouTube antigos
+        ytPlayers = {};
+
         // Monta o HTML de cada slide
         container.innerHTML = slides.map((s, i) => {
             let content = '';
@@ -350,14 +354,8 @@ async function loadSlides() {
             const volume = s.volume !== undefined && s.volume !== null ? s.volume : (s.mudo ? 0 : 100);
 
             if (s.tipo === 'youtube') {
-                // Slide do YouTube: incorpora via iframe
                 const videoId = extractYoutubeIdFromUrl(s.url_youtube);
-                const muteParam = volume === 0 ? 1 : 0;
-                content = `<iframe
-                    src="https://www.youtube-nocookie.com/embed/${videoId}?enablejsapi=1&autoplay=1&mute=${muteParam}&controls=0&rel=0&loop=1&playlist=${videoId}"
-                    title="YouTube video"
-                    allow="autoplay; encrypted-media; fullscreen"
-                    allowfullscreen></iframe>`;
+                content = `<div id="yt-player-${i}" class="yt-player-container"></div>`;
             } else if (s.tipo === 'video') {
                 // Slide de vídeo local: usa tag <video>
                 content = `<video src="${s.caminho}" ${volume === 0 ? 'muted' : ''} playsinline></video>`;
@@ -378,13 +376,79 @@ async function loadSlides() {
 }
 
 /**
+ * YouTube Player Logic
+ */
+let ytPlayers = {};
+let youtubeApiReady = false;
+
+function initYoutubeApi() {
+    const tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    const firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+}
+
+window.onYouTubeIframeAPIReady = () => {
+    youtubeApiReady = true;
+};
+
+function createYoutubePlayer(index, videoId, volume) {
+    if (!youtubeApiReady) {
+        setTimeout(() => createYoutubePlayer(index, videoId, volume), 500);
+        return;
+    }
+
+    ytPlayers[index] = new YT.Player(`yt-player-${index}`, {
+        height: '100%',
+        width: '100%',
+        videoId: videoId,
+        playerVars: {
+            'autoplay': 0,
+            'controls': 0,
+            'rel': 0,
+            'fs': 0,
+            'modestbranding': 1,
+            'iv_load_policy': 3,
+            'disablekb': 1,
+            'enablejsapi': 1
+        },
+        events: {
+            'onReady': (event) => {
+                event.target.setVolume(volume);
+                if (currentSlideIndex === index) {
+                    event.target.playVideo();
+                }
+            },
+            'onStateChange': (event) => {
+                // YT.PlayerState.ENDED = 0
+                if (event.data === 0 && currentSlideIndex === index) {
+                    nextSlide();
+                }
+            },
+            'onError': (event) => {
+                console.error(`Erro no player do YouTube (Slide ${index}):`, event.data);
+
+                // Se o vídeo for privado, removido ou não permitir incorporação (101/150)
+                if ([101, 150, 100].includes(event.data)) {
+                    if (currentSlideIndex === index) {
+                        console.warn("Vídeo restrito ou não encontrado. Pulando slide...");
+                        nextSlide();
+                    }
+                }
+            }
+        }
+    });
+}
+
+/**
  * Extrai o ID do vídeo de uma URL do YouTube.
  * Suporta: watch?v=, youtu.be/, embed/, live/, shorts/
  * @param {string} url - URL do YouTube
  * @returns {string} ID do vídeo (11 caracteres)
  */
 function extractYoutubeIdFromUrl(url) {
-    const match = url.match(/(?:v=|youtu\.be\/|embed\/|live\/|shorts\/)([\w-]{11})/);
+    if (!url) return '';
+    const match = url.match(/(?:\/|%3D|v=|vi=)([0-9A-Za-z_-]{11})(?:[%#?&]|$)/);
     return match ? match[1] : '';
 }
 
@@ -455,6 +519,18 @@ function playCurrentSlide(index) {
             vid.muted = volume === 0;          // Muta se volume = 0
             vid.play().catch(e => console.log('Video autoplay fail:', e));
         }
+    } else if (type === 'youtube') {
+        const videoId = extractYoutubeIdFromUrl(currentSlides[index].url_youtube);
+        if (!ytPlayers[index]) {
+            createYoutubePlayer(index, videoId, volume);
+        } else {
+            const player = ytPlayers[index];
+            if (player.playVideo && player.seekTo) {
+                player.seekTo(0);
+                player.setVolume(volume);
+                player.playVideo();
+            }
+        }
     }
 }
 
@@ -488,8 +564,8 @@ function scheduleNextSlide() {
             setTimer(time);
         }
     } else if (type === 'youtube') {
-        // YouTube: mínimo 30 segundos
-        setTimer(Math.max(time, 30000));
+        // YouTube: deixa o evento onStateChange tratar o fim ou usa o tempo como fallback caso trave
+        setTimer(Math.max(time, 60000 * 5)); // Longo fallback de 5 min
     } else {
         // Imagem: usa o tempo configurado
         setTimer(time);

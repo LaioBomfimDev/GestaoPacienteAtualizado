@@ -1,0 +1,474 @@
+[
+  {
+    "id": "TC001",
+    "title": "Reception Login Success",
+    "description": "Verify that reception staff can log in successfully with correct credentials and receive appropriate access.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the login page"
+      },
+      {
+        "type": "action",
+        "description": "Enter valid reception username and password"
+      },
+      {
+        "type": "action",
+        "description": "Click the login button"
+      },
+      {
+        "type": "assertion",
+        "description": "User is logged in successfully and redirected to reception interface with correct access"
+      }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "Admin Login Success",
+    "description": "Verify that admin users can log in successfully with correct credentials and access the admin dashboard.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the login page"
+      },
+      {
+        "type": "action",
+        "description": "Enter valid admin username and password"
+      },
+      {
+        "type": "action",
+        "description": "Click the login button"
+      },
+      {
+        "type": "assertion",
+        "description": "User is logged in successfully and redirected to admin dashboard"
+      }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "AdminMaster Login Success",
+    "description": "Verify that AdminMaster users can log in successfully with full system control access.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the login page"
+      },
+      {
+        "type": "action",
+        "description": "Enter valid AdminMaster username and password"
+      },
+      {
+        "type": "action",
+        "description": "Click the login button"
+      },
+      {
+        "type": "assertion",
+        "description": "User is logged in successfully with full AdminMaster privileges"
+      }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "Login Failure with Invalid Credentials",
+    "description": "Verify the system prevents login and displays error with invalid username or password.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the login page"
+      },
+      {
+        "type": "action",
+        "description": "Enter invalid username and/or password"
+      },
+      {
+        "type": "action",
+        "description": "Click login button"
+      },
+      {
+        "type": "assertion",
+        "description": "Login fails and proper error message is displayed without access"
+      }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "Role-based Access Control Enforcement",
+    "description": "Verify that each role only accesses allowed pages and actions; Reception cannot access Admin or AdminMaster functions, etc.",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Log in as Reception user"
+      },
+      {
+        "type": "assertion",
+        "description": "Reception UI and functionalities only are accessible"
+      },
+      {
+        "type": "action",
+        "description": "Attempt to access Admin dashboard URL"
+      },
+      {
+        "type": "assertion",
+        "description": "Access is denied or redirected"
+      },
+      {
+        "type": "action",
+        "description": "Log in as Admin user"
+      },
+      {
+        "type": "assertion",
+        "description": "Admin dashboard is accessible but system settings restricted"
+      },
+      {
+        "type": "action",
+        "description": "Attempt to access AdminMaster settings"
+      },
+      {
+        "type": "assertion",
+        "description": "Access is denied or redirected"
+      },
+      {
+        "type": "action",
+        "description": "Log in as AdminMaster"
+      },
+      {
+        "type": "assertion",
+        "description": "Full system control and all settings accessible"
+      }
+    ]
+  },
+  {
+    "id": "TC006",
+    "title": "Reception Patient Registration and Queue Addition",
+    "description": "Verify reception staff can register new patients and successfully add them to the queue with correct real-time updates.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Log in as reception user"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to patient registration page"
+      },
+      {
+        "type": "action",
+        "description": "Enter valid patient details and submit"
+      },
+      {
+        "type": "assertion",
+        "description": "New patient is added to queue successfully with confirmation"
+      },
+      {
+        "type": "assertion",
+        "description": "Queue status updates in real-time on admin dashboard and TV display"
+      }
+    ]
+  },
+  {
+    "id": "TC007",
+    "title": "Queue Patient Calling and Marking as Called",
+    "description": "Verify that reception can mark patients as called and the queue updates accordingly, triggering sound notification on TV display.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Log in as reception"
+      },
+      {
+        "type": "action",
+        "description": "Select next patient in queue and mark as called"
+      },
+      {
+        "type": "assertion",
+        "description": "Patient status updates to called in system"
+      },
+      {
+        "type": "assertion",
+        "description": "Queue reflects updated order on admin dashboard and TV display"
+      },
+      {
+        "type": "assertion",
+        "description": "Sound notification plays on TV display upon patient call"
+      }
+    ]
+  },
+  {
+    "id": "TC008",
+    "title": "Admin CRUD for Clinic Rooms",
+    "description": "Verify admins can create, read, update, and delete clinic room records successfully with validation and persistence.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Log in as admin"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to room management section"
+      },
+      {
+        "type": "action",
+        "description": "Create a new room with valid details"
+      },
+      {
+        "type": "assertion",
+        "description": "Room is added and visible in room list"
+      },
+      {
+        "type": "action",
+        "description": "Update the room details"
+      },
+      {
+        "type": "assertion",
+        "description": "Room details are updated correctly"
+      },
+      {
+        "type": "action",
+        "description": "Delete the room"
+      },
+      {
+        "type": "assertion",
+        "description": "Room is removed from list and database"
+      }
+    ]
+  },
+  {
+    "id": "TC009",
+    "title": "AdminMaster User Role Management",
+    "description": "Verify that AdminMaster can assign and modify user roles correctly with immediate effect.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Log in as AdminMaster"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to user management section"
+      },
+      {
+        "type": "action",
+        "description": "Change a user's role from Reception to Admin"
+      },
+      {
+        "type": "assertion",
+        "description": "User role updated successfully and reflected on next login"
+      },
+      {
+        "type": "action",
+        "description": "Attempt to downgrade AdminMaster user role"
+      },
+      {
+        "type": "assertion",
+        "description": "System enforces role constraints preventing removing essential privileges if applicable"
+      }
+    ]
+  },
+  {
+    "id": "TC010",
+    "title": "Real-time TV Display Queue Update",
+    "description": "Verify that queue updates made by reception or admin appear instantly on the TV display with correct patient details and order.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Log in as reception and add a patient to the queue"
+      },
+      {
+        "type": "assertion",
+        "description": "Patient appears on TV queue display immediately"
+      },
+      {
+        "type": "action",
+        "description": "Mark a patient as called"
+      },
+      {
+        "type": "assertion",
+        "description": "TV display updates queue and highlights called patient"
+      },
+      {
+        "type": "assertion",
+        "description": "Sound notification plays on patient call"
+      }
+    ]
+  },
+  {
+    "id": "TC011",
+    "title": "License Expiration Warning Display",
+    "description": "Verify that the system accurately monitors license status and warns users appropriately before expiration.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Simulate or set license to near expiration status"
+      },
+      {
+        "type": "action",
+        "description": "Log in as any authorized user"
+      },
+      {
+        "type": "assertion",
+        "description": "License expiration warning is displayed prominently"
+      },
+      {
+        "type": "assertion",
+        "description": "System functionality remains available"
+      }
+    ]
+  },
+  {
+    "id": "TC012",
+    "title": "License Expiration Blocking Behavior",
+    "description": "Verify that once license expires, the system blocks non-admin users and restricts functionality per specification.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Simulate expired license state"
+      },
+      {
+        "type": "action",
+        "description": "Log in as Reception or Admin user"
+      },
+      {
+        "type": "assertion",
+        "description": "System blocks access or critical functions as designed"
+      },
+      {
+        "type": "action",
+        "description": "Log in as AdminMaster"
+      },
+      {
+        "type": "assertion",
+        "description": "AdminMaster can access license renewal interfaces despite expiration"
+      }
+    ]
+  },
+  {
+    "id": "TC013",
+    "title": "System Local Operation Stability",
+    "description": "Verify the system runs completely locally without bugs or infinite loops during all major workflows.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Operate patient registration, queue control, room management repeatedly"
+      },
+      {
+        "type": "assertion",
+        "description": "No infinite loops or application freezes occur"
+      },
+      {
+        "type": "assertion",
+        "description": "All UI interactions remain responsive and stable"
+      },
+      {
+        "type": "assertion",
+        "description": "System performance remains acceptable over prolonged use"
+      }
+    ]
+  },
+  {
+    "id": "TC014",
+    "title": "Unauthorized Access Prevention",
+    "description": "Verify that unauthenticated access to system pages is blocked and sensitive data is protected.",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Attempt to navigate directly to patient management, admin dashboard, and room management pages without login"
+      },
+      {
+        "type": "assertion",
+        "description": "Access is denied and user is redirected to login"
+      },
+      {
+        "type": "action",
+        "description": "Attempt API calls for patient data without authentication"
+      },
+      {
+        "type": "assertion",
+        "description": "API returns unauthorized error and no data exposure"
+      }
+    ]
+  },
+  {
+    "id": "TC015",
+    "title": "Input Validation on Patient Registration",
+    "description": "Verify that invalid or incomplete patient data is rejected with appropriate error messages in the registration form.",
+    "category": "error handling",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to patient registration page"
+      },
+      {
+        "type": "action",
+        "description": "Submit form with empty required fields"
+      },
+      {
+        "type": "assertion",
+        "description": "Relevant validation errors are shown"
+      },
+      {
+        "type": "action",
+        "description": "Submit form with invalid data types or formats (e.g. invalid phone number)"
+      },
+      {
+        "type": "assertion",
+        "description": "Error messages are shown and submission is blocked"
+      }
+    ]
+  },
+  {
+    "id": "TC016",
+    "title": "Room Management Input Validation",
+    "description": "Verify proper validation when creating or updating clinic rooms to prevent invalid data entry.",
+    "category": "error handling",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to room management"
+      },
+      {
+        "type": "action",
+        "description": "Attempt to create room with empty or invalid fields"
+      },
+      {
+        "type": "assertion",
+        "description": "Form prevents submission and displays errors"
+      },
+      {
+        "type": "action",
+        "description": "Update room with invalid data"
+      },
+      {
+        "type": "assertion",
+        "description": "Update is rejected with validation feedback"
+      }
+    ]
+  }
+]

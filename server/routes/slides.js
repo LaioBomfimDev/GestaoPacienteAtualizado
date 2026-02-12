@@ -241,24 +241,27 @@ router.delete('/:id', requireAuth, (req, res) => {
  * @returns {{ id: string, type: string } | null}
  */
 function extractYoutubeId(url) {
-    const patterns = [
-        // Vídeo padrão: youtube.com/watch?v=ID ou youtu.be/ID
-        { regex: /(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/, type: 'video' },
-        // Playlist: youtube.com/playlist?list=ID
-        { regex: /youtube\.com\/playlist\?list=([\w-]+)/, type: 'playlist' },
-        // Live: youtube.com/live/ID
-        { regex: /youtube\.com\/live\/([\w-]+)/, type: 'live' },
-        // Embed: youtube.com/embed/ID
-        { regex: /youtube\.com\/embed\/([\w-]+)/, type: 'video' },
-        // Shorts: youtube.com/shorts/ID
-        { regex: /youtube\.com\/shorts\/([\w-]+)/, type: 'video' },
-    ];
+    if (!url) return null;
 
-    for (const pattern of patterns) {
-        const match = url.match(pattern.regex);
-        if (match) {
-            return { id: match[1], type: pattern.type };
-        }
+    // Regex consolidada para suportar:
+    // - youtube.com/watch?v=ID
+    // - youtu.be/ID
+    // - youtube.com/embed/ID
+    // - youtube.com/v/ID
+    // - youtube.com/live/ID
+    // - youtube.com/shorts/ID
+    // - youtube.com/playlist?list=ID
+
+    // 1. Tenta extrair ID de vídeo (11 caracteres)
+    const videoMatch = url.match(/(?:\/|%3D|v=|vi=)([0-9A-Za-z_-]{11})(?:[%#?&]|$)/);
+    if (videoMatch) {
+        return { id: videoMatch[1], type: 'video' };
+    }
+
+    // 2. Tenta extrair ID de playlist
+    const playlistMatch = url.match(/[?&]list=([^#&?]+)/);
+    if (playlistMatch) {
+        return { id: playlistMatch[1], type: 'playlist' };
     }
 
     return null;

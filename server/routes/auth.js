@@ -20,7 +20,13 @@ const hashPassword = (pwd) => crypto.createHash('sha256').update(pwd).digest('he
  * Se válido, cria uma sessão e retorna sucesso.
  */
 router.post('/login', (req, res) => {
-    const { username, senha } = req.body;
+    console.log('DEBUG: Login attempt body:', JSON.stringify(req.body));
+    let { username, senha, password } = req.body;
+
+    // Alias: password -> senha
+    if (!senha && password) {
+        senha = password;
+    }
 
     // Validação: campos obrigatórios
     if (!username || !senha) {

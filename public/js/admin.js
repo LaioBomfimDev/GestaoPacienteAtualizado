@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     loadSlides();
     loadRelatorio();
     loadMensagemTv();
+    checkLicense();
 });
 
 // ========== AUTH ==========
@@ -58,6 +59,11 @@ function applyPermissions(role) {
         // Esconde apenas o card de nome da clínica e mensagem do rodapé
         const configCard = document.getElementById('configClinicaCard');
         if (configCard) configCard.style.display = 'none';
+    }
+
+    if (role === 'master') {
+        const navLicenca = document.getElementById('navLicenca');
+        if (navLicenca) navLicenca.style.display = 'flex';
     }
 }
 
@@ -116,11 +122,11 @@ async function loadSalas() {
             <td><span class="badge ${s.ativa ? 'badge-chamado' : 'badge-atendido'}">${s.ativa ? 'Ativa' : 'Inativa'}</span></td>
             <td><span class="badge badge-aguardando">${s.aguardando || 0}</span></td>
             <td>
-              <button class="btn btn-sm btn-outline" onclick="editSala(${s.id}, '${esc(s.nome)}', '${esc(s.descricao || '')}')">✏️</button>
-              <button class="btn btn-sm ${s.ativa ? 'btn-warning' : 'btn-success'}" onclick="toggleSala(${s.id}, ${!s.ativa})">
+              <button class="btn btn-sm btn-outline" onclick="editSala(${s.id}, '${esc(s.nome)}', '${esc(s.descricao || '')}')" aria-label="Editar Sala">✏️</button>
+              <button class="btn btn-sm ${s.ativa ? 'btn-warning' : 'btn-success'}" onclick="toggleSala(${s.id}, ${!s.ativa})" aria-label="${s.ativa ? 'Desativar Sala' : 'Ativar Sala'}">
                 ${s.ativa ? '⏸️' : '▶️'}
               </button>
-              <button class="btn btn-sm btn-danger" onclick="deleteSala(${s.id})">🗑️</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteSala(${s.id})" aria-label="Excluir Sala">🗑️</button>
             </td>
           </tr>
         `).join('');
@@ -190,25 +196,69 @@ async function salvarSala(e) {
 }
 
 async function toggleSala(id, ativa) {
-    await fetch(`/api/salas/${id}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ativa })
-    });
-    loadSalas();
-}
-
-async function deleteSala(id) {
-    if (!confirm('Tem certeza que deseja excluir esta sala?')) return;
     try {
-        const res = await fetch(`/api/salas/${id}`, { method: 'DELETE' });
+        const res = await fetch(`/api/salas/${id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ativa })
+        });
         const data = await res.json();
         if (data.error) throw new Error(data.error);
-        toast('Sala excluída!', 'success');
         loadSalas();
     } catch (err) {
         toast(err.message, 'error');
     }
+}
+
+// 22. Custom Modal Implementation
+function customModal(message, callback) {
+    // Remove existing if any
+    const existing = document.getElementById('customModal');
+    if (existing) existing.remove();
+
+    const modalHTML = `
+    <div id="customModal" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:9999;display:flex;align-items:center;justify-content:center;animation:fadeIn 0.2s">
+        <div style="background:var(--bg-surface);padding:24px;border-radius:var(--radius-lg);box-shadow:var(--shadow-xl);max-width:400px;width:90%;text-align:center;animation:scaleIn 0.2s">
+            <h3 style="margin-bottom:12px;color:var(--text-primary)">Confirmação</h3>
+            <p style="margin-bottom:24px;color:var(--text-secondary)">${message}</p>
+            <div style="display:flex;gap:12px;justify-content:center">
+                <button id="modalCancel" class="btn btn-outline">Cancelar</button>
+                <button id="modalConfirm" class="btn btn-primary">Confirmar</button>
+            </div>
+        </div>
+    </div>`;
+
+    document.body.insertAdjacentHTML('beforeend', modalHTML);
+
+    document.getElementById('modalCancel').onclick = () => document.getElementById('customModal').remove();
+    document.getElementById('modalConfirm').onclick = () => {
+        document.getElementById('customModal').remove();
+        callback();
+    };
+}
+
+// 20. Loading States
+function showLoading(elementId) {
+    const el = document.getElementById(elementId);
+    if (el) {
+        el.innerHTML = `
+            <tr><td colspan="100%"><div class="skeleton" style="height:40px;margin:10px 0"></div><div class="skeleton" style="height:40px;margin:10px 0"></div></td></tr>
+        `;
+    }
+}
+
+async function deleteSala(id) {
+    customModal('Tem certeza que deseja excluir esta sala?', async () => {
+        try {
+            const res = await fetch(`/api/salas/${id}`, { method: 'DELETE' });
+            const data = await res.json();
+            if (data.error) throw new Error(data.error);
+            toast('Sala excluída!', 'success');
+            loadSalas();
+        } catch (err) {
+            toast(err.message, 'error');
+        }
+    });
 }
 
 // ========== CADASTRO ==========
@@ -275,6 +325,10 @@ function imprimirFicha(senha, nome, sala) {
 
 // ========== FILA ==========
 async function loadFila() {
+    // Loading indicator for Grid
+    const grid = document.getElementById('filaGrid');
+    if (grid) grid.innerHTML = '<div class="skeleton" style="height:100px;width:100%"></div><div class="skeleton" style="height:100px;width:100%"></div>';
+
     try {
         const salaId = document.getElementById('filaSalaFilter')?.value || '';
         const status = document.getElementById('filaStatusFilter')?.value || '';
@@ -384,26 +438,28 @@ async function marcarAtendido(id) {
 }
 
 async function deletePaciente(id) {
-    if (!confirm('Excluir este paciente da fila?')) return;
-    try {
-        await fetch(`/api/pacientes/${id}`, { method: 'DELETE' });
-        toast('Paciente removido', 'success');
-        loadFila();
-    } catch (err) {
-        toast('Erro ao excluir', 'error');
-    }
+    customModal('Excluir este paciente da fila?', async () => {
+        try {
+            await fetch(`/api/pacientes/${id}`, { method: 'DELETE' });
+            toast('Paciente removido', 'success');
+            loadFila();
+        } catch (err) {
+            toast('Erro ao excluir', 'error');
+        }
+    }); // End modal callback
 }
 
 async function resetarSenhas() {
-    if (!confirm('⚠️ Isso vai resetar TODAS as senhas do dia. Tem certeza?')) return;
-    try {
-        await fetch('/api/pacientes/reset', { method: 'POST' });
-        toast('Senhas resetadas!', 'success');
-        loadFila();
-        loadDashboard();
-    } catch (err) {
-        toast('Erro ao resetar', 'error');
-    }
+    customModal('⚠️ Isso vai resetar TODAS as senhas do dia. Tem certeza?', async () => {
+        try {
+            await fetch('/api/pacientes/reset', { method: 'POST' });
+            toast('Senhas resetadas!', 'success');
+            loadFila();
+            loadDashboard();
+        } catch (err) {
+            toast('Erro ao resetar', 'error');
+        }
+    }); // End modal callback
 }
 
 // ========== DASHBOARD ==========
@@ -632,41 +688,48 @@ async function saveSlideOrder() {
 }
 
 async function deleteSlide(id) {
-    if (!confirm('Excluir este slide?')) return;
-    try {
-        await fetch(`/api/slides/${id}`, { method: 'DELETE' });
-        toast('Slide excluído!', 'success');
-        loadSlides();
-    } catch (err) {
-        toast('Erro ao excluir slide', 'error');
-    }
+    customModal('Excluir este slide?', async () => {
+        try {
+            await fetch(`/api/slides/${id}`, { method: 'DELETE' });
+            toast('Slide excluído!', 'success');
+            loadSlides();
+        } catch (err) {
+            toast('Erro ao excluir slide', 'error');
+        }
+    });
 }
 
 async function updateSlideVolume(id, volume) {
     try {
-        await fetch(`/api/slides/${id}`, {
+        const res = await fetch(`/api/slides/${id}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ volume: parseInt(volume) })
         });
+        const data = await res.json();
+        if (data.error) throw new Error(data.error);
+
         toast(`Volume: ${volume}%`, 'info');
         loadSlides();
     } catch (err) {
-        toast('Erro ao alterar volume', 'error');
+        toast(err.message, 'error');
     }
 }
 
 async function toggleSlideAtivo(id, ativo) {
     try {
-        await fetch(`/api/slides/${id}`, {
+        const res = await fetch(`/api/slides/${id}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ ativo })
         });
+        const data = await res.json();
+        if (data.error) throw new Error(data.error);
+
         toast(ativo ? 'Slide online na TV' : 'Slide offline', 'info');
         loadSlides();
     } catch (err) {
-        toast('Erro ao alterar status', 'error');
+        toast(err.message, 'error');
     }
 }
 
@@ -755,7 +818,12 @@ function setRelPeriodo(periodo) {
     loadRelatorio();
 }
 
+let relatorioPage = 1;
+const REL_ITEMS_PER_PAGE = 10;
+let allRelatorioData = [];
+
 async function loadRelatorio() {
+    showLoading('relatorioTable');
     try {
         const busca = document.getElementById('relBusca')?.value || '';
         const sala = document.getElementById('relSala')?.value || '';
@@ -774,34 +842,94 @@ async function loadRelatorio() {
         }
 
         const res = await fetch(url);
-        const pacientes = await res.json();
-
-        const table = document.getElementById('relatorioTable');
-        if (!table) return;
-
-        if (pacientes.length === 0) {
-            table.innerHTML = '<tr><td colspan="7" class="text-center text-muted">Nenhum registro encontrado</td></tr>';
-            return;
-        }
-
-        table.innerHTML = pacientes.map(p => `
-      <tr>
-        <td><strong>${esc(p.senha)}</strong></td>
-        <td>${esc(p.nome)}</td>
-        <td>${esc(p.sala_nome || '-')}</td>
-        <td><span class="badge badge-${p.status}">${p.status}</span></td>
-        <td>${formatTime(p.data_cadastro)}</td>
-        <td>${formatTime(p.data_chamada)}</td>
-        <td>
-          ${p.status === 'chamado' ? `<button class="btn btn-sm btn-primary" onclick="marcarAtendido(${p.id})">✅</button>` : ''}
-          <button class="btn btn-sm btn-danger" onclick="deletePaciente(${p.id})">🗑️</button>
-        </td>
-      </tr>
-    `).join('');
+        allRelatorioData = await res.json();
+        renderRelatorioPage(1);
     } catch (err) {
         console.error('Error loading relatorio:', err);
     }
 }
+
+function renderRelatorioPage(page) {
+    relatorioPage = page;
+    const start = (page - 1) * REL_ITEMS_PER_PAGE;
+    const end = start + REL_ITEMS_PER_PAGE;
+    const pageItems = allRelatorioData.slice(start, end);
+
+    const table = document.getElementById('relatorioTable');
+    if (!table) return;
+
+    if (allRelatorioData.length === 0) {
+        table.innerHTML = '<tr><td colspan="6" class="text-center text-muted">Nenhum registro encontrado</td></tr>';
+        document.getElementById('relPagination')?.remove();
+        return;
+    }
+
+    table.innerHTML = pageItems.map(p => {
+        // ... (existing mapping logic moved here)
+        const tempoEspera = p.data_atendimento && p.data_chegada
+            ? Math.floor((new Date(p.data_atendimento) - new Date(p.data_chegada)) / 60000) + ' min'
+            : '-';
+
+        return `
+          <tr>
+            <td><strong>${esc(p.senha)}</strong></td>
+            <td>${esc(p.nome)}</td>
+            <td>${esc(p.sala_nome || '-')}</td>
+            <td><span class="badge badge-${p.status}">${p.status.toUpperCase()}</span></td>
+            <td>${new Date(p.data_chegada).toLocaleTimeString('pt-BR').substring(0, 5)}</td>
+            <td>${tempoEspera}</td>
+          </tr>
+        `;
+    }).join('');
+
+    renderPaginationControls();
+}
+
+function renderPaginationControls() {
+    const totalPages = Math.ceil(allRelatorioData.length / REL_ITEMS_PER_PAGE);
+
+    // Remove existing pagination container
+    document.getElementById('relPagination')?.remove();
+
+    if (totalPages <= 1) return;
+
+    const nav = document.createElement('div');
+    nav.id = 'relPagination';
+    nav.className = 'pagination-container';
+    nav.style.display = 'flex';
+    nav.style.gap = '8px';
+    nav.style.justifyContent = 'center';
+    nav.style.marginTop = '16px';
+
+    // Prev
+    const prevBtn = document.createElement('button');
+    prevBtn.className = 'btn btn-sm btn-outline';
+    prevBtn.textContent = '◀ Anterior';
+    prevBtn.disabled = relatorioPage === 1;
+    prevBtn.onclick = () => renderRelatorioPage(relatorioPage - 1);
+    nav.appendChild(prevBtn);
+
+    // Page Info
+    const info = document.createElement('span');
+    info.textContent = `Página ${relatorioPage} de ${totalPages}`;
+    info.style.alignSelf = 'center';
+    info.style.fontSize = '14px';
+    info.style.fontWeight = '500';
+    nav.appendChild(info);
+
+    // Next
+    const nextBtn = document.createElement('button');
+    nextBtn.className = 'btn btn-sm btn-outline';
+    nextBtn.textContent = 'Próxima ▶';
+    nextBtn.disabled = relatorioPage === totalPages;
+    nextBtn.onclick = () => renderRelatorioPage(relatorioPage + 1);
+    nav.appendChild(nextBtn);
+
+    // Append after table-container
+    const tableContainer = document.querySelector('#sec-relatorios .table-container');
+    if (tableContainer) tableContainer.parentNode.insertBefore(nav, tableContainer.nextSibling);
+}
+
 
 function exportCSV() {
     const dataInicio = document.getElementById('relDataInicio')?.value || '';
@@ -869,4 +997,95 @@ function formatTime(dateStr) {
     } catch {
         return dateStr;
     }
+}
+// ========== LICENÇA ==========
+async function checkLicense() {
+    try {
+        const res = await fetch('/api/licenca/status');
+        const data = await res.json();
+
+        if (data.error) return;
+
+        // Se expirado
+        if (!data.ativo) {
+            bloquearAdminPorLicenca();
+            if (currentSection !== 'cadastro' && currentSection !== 'fila' && currentSection !== 'licenca') {
+                switchSection('cadastro');
+            }
+            toast('Licença Expirada. Funcionalidades administrativas bloqueadas.', 'error');
+        }
+
+        // Aviso semanal (exceto Master)
+        if (data.mostrarAviso && userRole !== 'master') {
+            mostrarAvisoLicenca(data.diasRestantes, data.dataExpiracao);
+        }
+
+    } catch (err) {
+        console.error('Erro ao verificar licença:', err);
+    }
+}
+
+function bloquearAdminPorLicenca() {
+    // Esconde/Desabilita seções administrativas
+    const navSecAdmin = document.getElementById('navSecAdmin');
+    if (navSecAdmin) navSecAdmin.style.display = 'none';
+    document.querySelectorAll('.nav-admin').forEach(el => {
+        // Mantém Licença visível apenas para Master se quiser renovar
+        if (el.dataset.section === 'licenca' && userRole === 'master') return;
+        el.style.display = 'none';
+    });
+}
+
+function mostrarAvisoLicenca(dias, dataExp) {
+    let title = '⚠️ Aviso de Licença';
+    let msg = '';
+    let btnText = 'Entendido';
+    let type = 'warning'; // warning | error | info
+
+    if (dias <= 0) {
+        title = '🚫 LICENÇA EXPIRADA';
+        msg = 'O sistema está em modo restrito (somente leitura). Contate o administrador técnico para regularizar a situação e evitar interrupções no atendimento.';
+        type = 'error';
+    } else if (dias <= 7) {
+        title = '⚠️ AÇÃO NECESSÁRIA (Urgente)';
+        msg = `<strong>ATENÇÃO:</strong> A licença do software expira em <strong>${dias} dias</strong> (${new Date(dataExp).toLocaleDateString()}).<br><br>
+               O sistema entrará em modo restrito se não for renovado. Por favor, contate a gestão imediatamente.`;
+        type = 'error';
+    } else if (dias <= 15) {
+        title = 'ℹ️ Fim do Período Piloto';
+        msg = `Olá! A versão de implementação piloto do sistema expira em <strong>${dias} dias</strong>.<br><br>
+               Para garantir a continuidade do suporte e funcionamento segurado, é necessário formalizar o projeto. Informe a gestão.`;
+        type = 'info';
+    } else {
+        // Fallback para outros casos (ex: aviso genérico se configurado para aparecer sempre)
+        msg = `A licença expira em ${dias} dias.`;
+    }
+
+    // Cria modal dinâmico
+    const div = document.createElement('div');
+    div.className = 'modal-overlay active';
+    div.style.zIndex = '9999'; // Garante que fique por cima de tudo
+    div.innerHTML = `
+        <div class="modal" style="border-left: 5px solid ${type === 'error' ? '#ef4444' : type === 'warning' ? '#f59e0b' : '#3b82f6'}">
+            <div class="modal-header">
+                <h3 style="color: ${type === 'error' ? '#ef4444' : 'inherit'}">${title}</h3>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 1.1em; line-height: 1.5;">${msg}</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="confirmarAviso(this)">${btnText}</button>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(div);
+}
+
+async function confirmarAviso(btn) {
+    // Remove modal
+    const modal = btn.closest('.modal-overlay');
+    modal.remove();
+
+    // Registra que viu
+    await fetch('/api/licenca/aviso-visto', { method: 'POST' });
 }

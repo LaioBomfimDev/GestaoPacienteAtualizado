@@ -1,20 +1,24 @@
 {
   "status": "commited",
-  "type": "backend",
+  "type": "frontend",
   "scope": "codebase",
-  "localEndpoint": "http://localhost:3000/api/auth/check",
-  "backendAuthType": "basic token",
-  "backendUsername": "admMaster",
-  "backendPassword": "L@iolindo10*",
+  "localEndpoint": "http://localhost:3000",
+  "loginUser": "admMaster",
+  "loginPassword": "L@iolindo10*",
   "executionArgs": {
-    "projectName": "FluxoPaciente",
+    "projectName": "FluxoPaciente_FrontFinal",
     "projectPath": "c:\\Users\\m\\Documents\\FluxoPaciente",
-    "testIds": [],
-    "additionalInstruction": "Focus on testing the Role-Based Access Control (RBAC). \n1. Verify 'recepcao' role can LIST rooms (GET /api/salas) but CANNOT create/edit/delete (expect 403).\n2. Verify 'coordenador' role CANNOT edit 'nome_clinica' or 'mensagem_tv' in /api/configuracoes (expect 403), but CAN edit other configs.\n3. Verify 'master' role can do everything.",
+    "testIds": [
+      "TC001",
+      "TC002",
+      "TC003",
+      "TC004",
+      "TC005",
+      "TC006"
+    ],
+    "additionalInstruction": "Execute frontend verification tests for all roles. \nCredentials: \n- AdminMaster: admMaster / L@iolindo10*\n- Coordenador: admCoord01 / sesauadm@estagio1\n- Recepção: usoRecep01 / sesau@estagio1\n\nVerify:\n1. Master sees 'Licença' tab.\n2. Coordenador does NOT see 'Licença' tab and CANNOT edit clinic name or footer in slides.\n3. Recepção only sees 'Cadastro' and 'Fila', and DOES NOT see 'Resetar Senha' button.\n4. Smooth transitions (fade-in) and ARIA labels.\n",
     "envs": {
       "API_KEY": "sk-user-PMaLraQ9hugIOK1AtuFqTd8KiS1Bi06OmRtp2EbSDSK6dWRPS07NoUvDUPp6h1AH7Y_ajJ5PZfXbyebeCQ4OZcq2-TVfnQ6y3vmwhu958zsO02u_ubVH4NiDA-Hsio9xO0E"
     }
-  },
-  "serverPort": 60374,
-  "proxy": "http://f69094bb-e8e6-4dfc-b2b5-c519c6fc8a7c:XKbf0pmz242N0OlXQUNVhHI5YVOFUXMx@tun.testsprite.com:8080"
+  }
 }

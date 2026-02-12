@@ -12,7 +12,7 @@
   {
     "id": "TC003",
     "title": "auth api session check",
-    "description": "Test the /api/auth/check endpoint to verify that the session status is correctly reported for authenticated and unauthenticated users."
+    "description": "Test the /api/auth/check endpoint to verify the correct status of user sessions, ensuring session validity and expiration handling."
   },
   {
     "id": "TC004",
@@ -22,31 +22,31 @@
   {
     "id": "TC005",
     "title": "pacientes api create patient",
-    "description": "Test the POST /api/pacientes endpoint to verify that new patients can be created with valid data and appropriate validation errors are returned for invalid data."
+    "description": "Test the POST /api/pacientes endpoint to verify patient creation with valid and invalid data, ensuring data validation and persistence."
   },
   {
     "id": "TC006",
     "title": "pacientes api delete patient",
-    "description": "Test the DELETE /api/pacientes/{id} endpoint to verify that patients can be deleted by id and proper error handling occurs for non-existent ids."
+    "description": "Test the DELETE /api/pacientes/{id} endpoint to verify that patients can be deleted correctly and that the system updates accordingly."
   },
   {
     "id": "TC007",
     "title": "pacientes api call next patient",
-    "description": "Test the POST /api/pacientes/chamar endpoint to verify that the next patient in the queue is called correctly and the call is transmitted in real-time to the reception."
+    "description": "Test the POST /api/pacientes/chamar endpoint to verify the correct calling of the next patient in the queue and real-time transmission of the call."
   },
   {
     "id": "TC008",
     "title": "pacientes api reset daily queue",
-    "description": "Test the POST /api/pacientes/reset endpoint to verify that the daily queue reset works only for authorized Master/Coord users and resets the queue correctly."
+    "description": "Test the POST /api/pacientes/reset endpoint to verify that the daily queue reset works correctly and is restricted to Master/Coord users."
   },
   {
     "id": "TC009",
     "title": "salas api create room with permissions",
-    "description": "Test the POST /api/salas endpoint to verify that rooms can be created only by authorized Master/Coord users and proper validation is enforced."
+    "description": "Test the POST /api/salas endpoint to verify room creation functionality and ensure it is restricted to Master/Coord users."
   },
   {
     "id": "TC010",
     "title": "slides api upload slide with permissions",
-    "description": "Test the POST /api/slides/upload endpoint to verify that slide uploads are allowed only for authorized Master/Coord users and that the upload process handles files correctly."
+    "description": "Test the POST /api/slides/upload endpoint to verify slide upload functionality and ensure it is restricted to Master/Coord users."
   }
 ]

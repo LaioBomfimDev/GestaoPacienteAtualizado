@@ -20,8 +20,9 @@ function requireAuth(req, res, next) {
         return next();
     }
 
-    // Requisições à API recebem erro 401 (Não autorizado)
-    if (req.path.startsWith('/api/')) {
+    // Verifica se é uma requisição de API (mesmo se montada em sub-rotas)
+    // originalUrl contém o caminho completo (ex: /api/salas)
+    if (req.originalUrl && req.originalUrl.startsWith('/api/')) {
         return res.status(401).json({ error: 'Não autorizado. Faça login.' });
     }
 
@@ -54,4 +55,62 @@ function requireRole(...roles) {
     };
 }
 
-module.exports = { requireAuth, requireRole };
+/**
+ * Middleware que verifica status da licença.
+ * Bloqueia funcionalidades administrativas se a licença expirou.
+ * 
+ * Permitido mesmo expirado:
+ * - /api/licenca (para ver status e renovar)
+ * - /api/auth (login/logout)
+ * - /api/pacientes (cadastro e operação de fila)
+ * - /api/salas [GET] (para listar salas no cadastro)
+ */
+function checkLicense(req, res, next) {
+    const { getDb } = require('../database');
+    const db = getDb();
+
+    const licenca = db.prepare('SELECT data_expiracao FROM licenca LIMIT 1').get();
+
+    if (!licenca) {
+        // Se não tem licença, bloqueia tudo por segurança (ou libera, mas o seed deve criar)
+        return res.status(403).json({ error: 'Erro de licença. Contate o suporte.' });
+    }
+
+    const hoje = new Date();
+    const expiracao = new Date(licenca.data_expiracao);
+
+    // Zera horas para comparar apenas datas
+    hoje.setHours(0, 0, 0, 0);
+    expiracao.setHours(0, 0, 0, 0);
+
+    // Se a licença é válida (expiração >= hoje), permite tudo
+    if (expiracao >= hoje) {
+        return next();
+    }
+
+    // Se expirou, verifica exceções permitidas
+    const path = req.baseUrl + req.path; // Caminho completo (ex: /api/pacientes/...)
+
+    // 1. Rotas de Licença e Autenticação sempre permitidas
+    if (path.startsWith('/api/licenca') || path.startsWith('/api/auth')) {
+        return next();
+    }
+
+    // 2. Rotas de Pacientes (Cadastro e Controle) permitidas
+    if (path.startsWith('/api/pacientes')) {
+        return next();
+    }
+
+    // 3. Leitura de salas permitida (para preencher select de cadastro)
+    if (path.startsWith('/api/salas') && req.method === 'GET') {
+        return next();
+    }
+
+    // Bloqueia qualquer outra coisa (Configurações, Dashboard, Slides, Users, Escrita em Salas)
+    return res.status(402).json({
+        error: 'Licença Expirada. Funcionalidade bloqueada.',
+        code: 'LICENSE_EXPIRED'
+    });
+}
+
+module.exports = { requireAuth, requireRole, checkLicense };

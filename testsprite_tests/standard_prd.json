@@ -1,177 +1,104 @@
 {
   "meta": {
-    "project": "Controle de Fluxo de Pacientes",
+    "project": "Patient Flow Control System",
     "date": "2026-02-10",
     "prepared_by": "Software Development Manager"
   },
-  "product_overview": "Sistema local para controle do fluxo de pacientes, com transmissão de senha para recepção e controle administrativo hierárquico.",
+  "product_overview": "A local patient flow management system designed to control patient queues with secure access and real-time display, facilitating reception and administrative workflow in clinics.",
   "core_goals": [
-    "Permitir o cadastro e gerenciamento de pacientes pela recepção.",
-    "Facilitar o controle e chamada de pacientes para atendimento.",
-    "Garantir controle administrativo com níveis de permissões hierárquicas (Recepção, ADM, ADM Master).",
-    "Operar de forma local, robusta, livre de bugs e loops, assegurando a segurança dos dados e do sistema."
+    "Enable reception staff to register patients and control patient flow efficiently.",
+    "Provide role-based access control with different permission levels for Reception, Admin, and AdminMaster.",
+    "Ensure the system runs locally without bugs or infinite loops, with a focus on security.",
+    "Support real-time display of queue status with sound notifications for patient calling.",
+    "Manage clinic rooms effectively through CRUD operations.",
+    "Maintain license control to disable or warn users about license expiration."
   ],
   "key_features": [
-    "API de autenticação para login, logout e verificação de sessão.",
-    "Gerenciamento CRUD de pacientes e filas de atendimento.",
-    "Gerenciamento CRUD de salas/consultórios com acesso restrito a ADM e ADM Master.",
-    "Gerenciamento de slides para exibição em TV, com upload restrito a ADM e ADM Master.",
-    "Chamadas de pacientes e reset diário da fila, com permissões controladas.",
-    "Transmissão em tempo real da senha para recepção via WebSocket (Socket.IO)."
+    "User authentication with role based access (Reception, Admin, AdminMaster).",
+    "Patient registration and queue management by reception staff.",
+    "Admin dashboard for management of patients and rooms with role-based controls.",
+    "CRUD functionality for managing clinic rooms.",
+    "Real-time TV display for queue status with sound notifications for called patients.",
+    "License management system warnings and administrative blocking when expired.",
+    "Local operation of the system ensuring no bugs or infinite loops for reliable use."
   ],
   "user_flow_summary": [
-    "Recepção realiza login no sistema.",
-    "Recepção cadastra e gerencia pacientes na fila.",
-    "Recepção chama o próximo paciente, atualizando a fila e transmitindo a senha para a tela de recepção.",
-    "ADM tem acesso para criação e gerenciamento de salas e visualização dos slides.",
-    "ADM Master possui permissões totais, incluindo reset da fila diária e gerenciamento total do sistema.",
-    "Usuários fazem logout após uso, encerrando sessão de forma segura."
+    "Reception logs in using secure credentials and registers patients into the queue.",
+    "Reception controls patient flow by marking called patients and updating queue in real-time.",
+    "Admin users access dashboard to manage patient records, queue status, and clinic room data.",
+    "AdminMaster has full control over system settings, user roles and license management.",
+    "System broadcasts queue status to the TV display showing current patient and providing call notification sounds.",
+    "License system checks license status regularly to warn or block users if license is expired."
   ],
   "validation_criteria": [
-    "Sistema deve operar localmente sem erros de execução ou loops infinitos.",
-    "Autenticação deve garantir segurança e correta verificação de sessões.",
-    "Gerenciamento de pacientes e filas deve refletir corretamente no sistema e na interface da recepção.",
-    "Permissões devem ser aplicadas corretamente para usuários Recepção, ADM e ADM Master.",
-    "Chamadas e transmissões em tempo real para a recepção devem ser sincronizadas e sem falhas.",
-    "Sistema deve garantir a integridade e segurança dos dados em todas as operações."
+    "System must run completely locally without external dependencies causing failures.",
+    "All user roles should have appropriate access restrictions enforced and tested.",
+    "No bugs or infinite loops during patient registration, queue control, or room management workflows.",
+    "Real-time updates on TV display must reflect the current queue state accurately.",
+    "Sound notifications for patient calls must play consistently on queue updates.",
+    "License expiration warnings and blocking must function according to license status.",
+    "System security must prevent unauthorized access and protect patient data."
   ],
   "code_summary": {
     "tech_stack": [
+      "HTML",
+      "Vanilla CSS",
       "JavaScript",
       "Node.js",
-      "Express",
-      "Better-SQLite3",
-      "Socket.IO"
+      "SQLite"
     ],
     "features": [
       {
-        "name": "Auth API",
-        "description": "Authentication endpoints for login/logout and session check",
+        "name": "Authentication",
+        "description": "User login and session management",
         "files": [
-          "server/routes/auth.js"
-        ],
-        "api_doc": {
-          "openapi": "3.0.0",
-          "paths": {
-            "/api/auth/login": {
-              "post": {
-                "summary": "User login",
-                "requestBody": {
-                  "content": {
-                    "application/json": {
-                      "schema": {
-                        "type": "object",
-                        "properties": {
-                          "username": {
-                            "type": "string"
-                          },
-                          "password": {
-                            "type": "string"
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "/api/auth/logout": {
-              "post": {
-                "summary": "User logout"
-              }
-            },
-            "/api/auth/check": {
-              "get": {
-                "summary": "Check session status"
-              }
-            }
-          }
-        }
+          "views/login.html",
+          "server/routes/auth.js",
+          "public/js/admin.js"
+        ]
       },
       {
-        "name": "Pacientes API",
-        "description": "CRUD for patients and queue management",
+        "name": "Admin Dashboard",
+        "description": "Main interface for patient and room management with RBAC",
         "files": [
-          "server/routes/pacientes.js"
-        ],
-        "api_doc": {
-          "openapi": "3.0.0",
-          "paths": {
-            "/api/pacientes": {
-              "get": {
-                "summary": "List patients with filters"
-              },
-              "post": {
-                "summary": "Create patient"
-              }
-            },
-            "/api/pacientes/{id}": {
-              "delete": {
-                "summary": "Delete patient"
-              }
-            },
-            "/api/pacientes/chamar": {
-              "post": {
-                "summary": "Call next patient"
-              }
-            },
-            "/api/pacientes/reset": {
-              "post": {
-                "summary": "Reset daily queue (Master/Coord only)"
-              }
-            }
-          }
-        }
+          "views/admin.html",
+          "public/js/admin.js",
+          "public/css/admin.css"
+        ]
       },
       {
-        "name": "Salas API",
-        "description": "CRUD for rooms/clinics",
+        "name": "Room Management",
+        "description": "CRUD for clinic rooms",
         "files": [
-          "server/routes/salas.js"
-        ],
-        "api_doc": {
-          "openapi": "3.0.0",
-          "paths": {
-            "/api/salas": {
-              "get": {
-                "summary": "List rooms"
-              },
-              "post": {
-                "summary": "Create room (Master/Coord only)"
-              }
-            },
-            "/api/salas/{id}": {
-              "put": {
-                "summary": "Update room (Master/Coord only)"
-              },
-              "delete": {
-                "summary": "Delete room (Master/Coord only)"
-              }
-            }
-          }
-        }
+          "server/routes/salas.js",
+          "public/js/admin.js"
+        ]
       },
       {
-        "name": "Slides API",
-        "description": "Management of TV slides",
+        "name": "Patient Management",
+        "description": "Patient registration and queue control",
         "files": [
-          "server/routes/slides.js"
-        ],
-        "api_doc": {
-          "openapi": "3.0.0",
-          "paths": {
-            "/api/slides": {
-              "get": {
-                "summary": "List slides (Master/Coord only)"
-              }
-            },
-            "/api/slides/upload": {
-              "post": {
-                "summary": "Upload slide (Master/Coord only)"
-              }
-            }
-          }
-        }
+          "server/routes/pacientes.js",
+          "public/js/admin.js"
+        ]
+      },
+      {
+        "name": "TV Display",
+        "description": "Real-time queue display with sound notifications",
+        "files": [
+          "views/tv.html",
+          "public/js/tv.js",
+          "public/css/tv.css"
+        ]
+      },
+      {
+        "name": "License System",
+        "description": "License expiration warnings and administrative blocking",
+        "files": [
+          "server/middleware/auth.js",
+          "public/js/admin.js",
+          "public/js/license.js"
+        ]
       }
     ]
   }

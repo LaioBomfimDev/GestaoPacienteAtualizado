@@ -87,6 +87,14 @@ function initTables() {
       valor TEXT NOT NULL               -- Valor da configuração
     );
 
+    -- Tabela de licença de uso do software
+    CREATE TABLE IF NOT EXISTS licenca (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      data_expiracao DATE NOT NULL,
+      data_criacao DATETIME DEFAULT CURRENT_TIMESTAMP,
+      ultimo_aviso DATETIME
+    );
+
     -- Índices para otimizar consultas frequentes
     CREATE INDEX IF NOT EXISTS idx_pacientes_data ON pacientes(data_cadastro);
     CREATE INDEX IF NOT EXISTS idx_pacientes_status ON pacientes(status);
@@ -136,6 +144,18 @@ function seedData() {
     insert.run('usoRecep01', hashPassword('sesau@estagio1'), 'recepcao');
     insert.run('usoRecep02', hashPassword('sesau@estagio2'), 'recepcao');
     console.log('✅ 5 usuários criados (admMaster, admCoord01, admCoord02, usoRecep01, usoRecep02)');
+  }
+
+  // Cria licença padrão se não existir
+  const licencaCount = db.prepare('SELECT COUNT(*) as count FROM licenca').get();
+  if (licencaCount.count === 0) {
+    const hoje = new Date();
+    // Adiciona 6 meses
+    hoje.setMonth(hoje.getMonth() + 6);
+    const dataExpiracao = hoje.toISOString().split('T')[0]; // YYYY-MM-DD
+
+    db.prepare('INSERT INTO licenca (data_expiracao) VALUES (?)').run(dataExpiracao);
+    console.log(`✅ Licença inicial criada. Expira em: ${dataExpiracao}`);
   }
 
   // Cria configurações padrão se não existirem

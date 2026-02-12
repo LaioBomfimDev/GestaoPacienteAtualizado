@@ -1,3 +1,4 @@
+console.log("DEBUG: Starting server script...");
 /**
  * ============================================
  *  SERVIDOR PRINCIPAL — FluxoPaciente
@@ -58,7 +59,7 @@ app.set('io', io);
 
 // ========== ROTAS DE PÁGINAS HTML ==========
 
-const { requireAuth, requireRole } = require('./middleware/auth');
+const { requireAuth, requireRole, checkLicense } = require('./middleware/auth');
 
 // Página inicial — redireciona para admin (se logado) ou login
 app.get('/', (req, res) => {
@@ -131,11 +132,12 @@ app.get('/api/tv/slides', (req, res) => {
 // ========== ROTAS DA API PROTEGIDA (requer autenticação) ==========
 
 app.use('/api/auth', require('./routes/auth'));                          // Login / Logout / Verificação
-app.use('/api/pacientes', requireAuth, require('./routes/pacientes'));   // CRUD de pacientes (filtros internos por role)
-app.use('/api/salas', requireAuth, require('./routes/salas'));           // CRUD de salas (leitura pública, escrita admin)
-app.use('/api/slides', requireAuth, requireRole('master', 'coordenador'), require('./routes/slides'));         // Gerenciamento de slides (admin+)
-app.use('/api/dashboard', requireAuth, requireRole('master', 'coordenador'), require('./routes/dashboard'));   // Dashboard e exportação Excel (admin+)
-app.use('/api/configuracoes', requireAuth, require('./routes/configuracoes')); // Configurações (filtros internos por role)
+app.use('/api/licenca', requireAuth, require('./routes/licenca'));       // Gerenciamento de Licença
+app.use('/api/pacientes', requireAuth, checkLicense, require('./routes/pacientes'));   // CRUD de pacientes (filtros internos por role)
+app.use('/api/salas', requireAuth, checkLicense, require('./routes/salas'));           // CRUD de salas (leitura pública, escrita admin)
+app.use('/api/slides', requireAuth, checkLicense, requireRole('master', 'coordenador'), require('./routes/slides'));         // Gerenciamento de slides (admin+)
+app.use('/api/dashboard', requireAuth, checkLicense, requireRole('master', 'coordenador'), require('./routes/dashboard'));   // Dashboard e exportação Excel (admin+)
+app.use('/api/configuracoes', requireAuth, checkLicense, require('./routes/configuracoes')); // Configurações (filtros internos por role)
 
 // ========== SOCKET.IO — EVENTOS EM TEMPO REAL ==========
 

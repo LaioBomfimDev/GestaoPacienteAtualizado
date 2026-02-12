@@ -1,140 +1,63 @@
 {
     "tech_stack": [
+        "HTML",
+        "Vanilla CSS",
         "JavaScript",
         "Node.js",
-        "Express",
-        "Better-SQLite3",
-        "Socket.IO"
+        "SQLite"
     ],
     "features": [
         {
-            "name": "Auth API",
-            "description": "Authentication endpoints for login/logout and session check",
+            "name": "Authentication",
+            "description": "User login and session management",
             "files": [
-                "server/routes/auth.js"
-            ],
-            "api_doc": {
-                "openapi": "3.0.0",
-                "paths": {
-                    "/api/auth/login": {
-                        "post": {
-                            "summary": "User login",
-                            "requestBody": {
-                                "content": {
-                                    "application/json": {
-                                        "schema": {
-                                            "type": "object",
-                                            "properties": {
-                                                "username": {
-                                                    "type": "string"
-                                                },
-                                                "password": {
-                                                    "type": "string"
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    },
-                    "/api/auth/logout": {
-                        "post": {
-                            "summary": "User logout"
-                        }
-                    },
-                    "/api/auth/check": {
-                        "get": {
-                            "summary": "Check session status"
-                        }
-                    }
-                }
-            }
+                "views/login.html",
+                "server/routes/auth.js",
+                "public/js/admin.js"
+            ]
         },
         {
-            "name": "Pacientes API",
-            "description": "CRUD for patients and queue management",
+            "name": "Admin Dashboard",
+            "description": "Main interface for patient and room management with RBAC",
             "files": [
-                "server/routes/pacientes.js"
-            ],
-            "api_doc": {
-                "openapi": "3.0.0",
-                "paths": {
-                    "/api/pacientes": {
-                        "get": {
-                            "summary": "List patients with filters"
-                        },
-                        "post": {
-                            "summary": "Create patient"
-                        }
-                    },
-                    "/api/pacientes/{id}": {
-                        "delete": {
-                            "summary": "Delete patient"
-                        }
-                    },
-                    "/api/pacientes/chamar": {
-                        "post": {
-                            "summary": "Call next patient"
-                        }
-                    },
-                    "/api/pacientes/reset": {
-                        "post": {
-                            "summary": "Reset daily queue (Master/Coord only)"
-                        }
-                    }
-                }
-            }
+                "views/admin.html",
+                "public/js/admin.js",
+                "public/css/admin.css"
+            ]
         },
         {
-            "name": "Salas API",
-            "description": "CRUD for rooms/clinics",
+            "name": "Room Management",
+            "description": "CRUD for clinic rooms",
             "files": [
-                "server/routes/salas.js"
-            ],
-            "api_doc": {
-                "openapi": "3.0.0",
-                "paths": {
-                    "/api/salas": {
-                        "get": {
-                            "summary": "List rooms"
-                        },
-                        "post": {
-                            "summary": "Create room (Master/Coord only)"
-                        }
-                    },
-                    "/api/salas/{id}": {
-                        "put": {
-                            "summary": "Update room (Master/Coord only)"
-                        },
-                        "delete": {
-                            "summary": "Delete room (Master/Coord only)"
-                        }
-                    }
-                }
-            }
+                "server/routes/salas.js",
+                "public/js/admin.js"
+            ]
         },
         {
-            "name": "Slides API",
-            "description": "Management of TV slides",
+            "name": "Patient Management",
+            "description": "Patient registration and queue control",
             "files": [
-                "server/routes/slides.js"
-            ],
-            "api_doc": {
-                "openapi": "3.0.0",
-                "paths": {
-                    "/api/slides": {
-                        "get": {
-                            "summary": "List slides (Master/Coord only)"
-                        }
-                    },
-                    "/api/slides/upload": {
-                        "post": {
-                            "summary": "Upload slide (Master/Coord only)"
-                        }
-                    }
-                }
-            }
+                "server/routes/pacientes.js",
+                "public/js/admin.js"
+            ]
+        },
+        {
+            "name": "TV Display",
+            "description": "Real-time queue display with sound notifications",
+            "files": [
+                "views/tv.html",
+                "public/js/tv.js",
+                "public/css/tv.css"
+            ]
+        },
+        {
+            "name": "License System",
+            "description": "License expiration warnings and administrative blocking",
+            "files": [
+                "server/middleware/auth.js",
+                "public/js/admin.js",
+                "public/js/license.js"
+            ]
         }
     ]
 }

@@ -1,53 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
 :root {
-  /* Colors */
-  --primary: #3B82F6;
-  --primary-dark: #2563EB;
-  --primary-light: #DBEAFE;
-  --success: #10B981;
-  --success-dark: #059669;
+  /* Colors - Premium Light Theme */
+  --primary: #4F46E5;
+  --primary-dark: #4338CA;
+  --primary-light: #E0E7FF;
+
+  --success: #047857;
+  /* 2. Contrast: Darkened for WCAG AA */
+  --success-dark: #065F46;
   --success-bg: #D1FAE5;
-  --success-border: #6EE7B7;
+  /* 8. Badge Contrast Fix */
+
   --warning: #F59E0B;
   --warning-bg: #FEF3C7;
   --warning-border: #FCD34D;
+  /* 2. Missing var */
+
   --danger: #EF4444;
   --danger-dark: #DC2626;
   --danger-bg: #FEE2E2;
   --danger-border: #FCA5A5;
-  --info: #06B6D4;
-  --info-bg: #CFFAFE;
+  /* 2. Missing var */
+
+  --info: #0EA5E9;
+  --info-bg: #E0F2FE;
 
   /* Neutrals */
-  --bg-body: #F1F5F9;
-  --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --bg-body: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-gradient: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  /* 2. Missing var */
+
   --card-bg: #FFFFFF;
+
+  /* Sidebar Variables - 1. Critical & 2. Missing */
   --sidebar-bg: #1E293B;
-  --sidebar-hover: #334155;
-  --sidebar-active: #3B82F6;
+  --sidebar-hover: rgba(255, 255, 255, 0.08);
+  --sidebar-active: rgba(255, 255, 255, 0.12);
   --input-bg: #F8FAFC;
+
+  /* Text */
+  --text-primary: #1E293B;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  /* 7. Contrast Fix (was #94A3B8) */
+  --text-light: #E2E8F0;
+  /* 1. Contrast Fix (was #CBD5E1) - 4.5:1+ against sidebar-bg */
+  --text-white: #FFFFFF;
+  /* 2. Missing var */
+
+  /* Borders */
   --border-color: #E2E8F0;
   --border-light: #F1F5F9;
 
-  /* Text */
-  --text-primary: #0F172A;
-  --text-secondary: #475569;
-  --text-muted: #94A3B8;
-  --text-light: #CBD5E1;
-  --text-white: #FFFFFF;
-
   /* Shadows */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.12);
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
 
-  /* Border radius */
-  --radius-sm: 8px;
-  --radius-md: 12px;
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
   --radius-lg: 16px;
-  --radius-xl: 20px;
+  --radius-xl: 24px;
 
-  /* Typography */
-  --font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-blur: 12px;
+
+  /* Typography - 15. Consistência font-family 'Inter' everywhere */
+  --font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 * {
@@ -62,6 +88,7 @@ body {
   color: var(--text-primary);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Utility Classes */
@@ -114,6 +141,7 @@ body {
 .btn-success {
   background: var(--success);
   color: white;
+  /* 9. Contrast Fix - White on #047857 OK */
 }
 
 .btn-success:hover {
@@ -165,8 +193,14 @@ body {
 .card {
   background: var(--card-bg);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--border-color);
-  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  /* Subtle border for clean look */
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-lg);
 }
 
 .card-header {
@@ -205,6 +239,7 @@ table th {
   text-transform: uppercase;
   letter-spacing: 0.5px;
   color: var(--text-muted);
+  /* 7. Contrast fixed by changing variable value */
   background: var(--bg-body);
   border-bottom: 2px solid var(--border-color);
 }
@@ -244,8 +279,43 @@ table tr:hover td {
 }
 
 .badge-atendido {
-  background: var(--bg-body);
-  color: var(--text-muted);
+  background: var(--border-color);
+  /* Contrast improvement */
+  color: var(--text-secondary);
+}
+
+/* 13. Skeleton Loading */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  border-radius: 4px;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* 23. Toast Close Logic handled in JS, improved contrast here */
+.toast {
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  color: white;
+  box-shadow: var(--shadow-lg);
+  animation: slideInRight 0.3s ease;
+  /* FadeOut removed to allow JS control */
+  max-width: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 /* Forms */
@@ -435,16 +505,23 @@ select.form-control {
   margin-bottom: 28px;
 }
 
+/* 16. Remove duplicate stat-card code - Kept only in admin.css for consistency or consolidated here if shared */
+/* Consolidating here to fix duplication issue */
 .stat-card {
   background: var(--card-bg);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
+  border: none;
+  border-radius: var(--radius-xl);
   padding: 24px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-card);
   position: relative;
   overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
+
+/* ... rest of stat-card styles ... */
 
 .stat-card::after {
   content: '';

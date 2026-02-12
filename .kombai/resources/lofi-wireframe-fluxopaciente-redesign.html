@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FluxoPaciente — Wireframe de Redesign</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+      background: #fff;
+      color: #333;
+      line-height: 1.5;
+    }
+    .wireframe-title {
+      background: #f5f5f5;
+      padding: 12px 24px;
+      border-bottom: 2px solid #ccc;
+      font-size: 14px;
+      color: #666;
+      text-align: center;
+    }
+    .wireframe-title h1 { font-size: 18px; color: #333; margin-bottom: 4px; }
+
+    /* ===== LAYOUT ===== */
+    .app-layout { display: flex; min-height: 100vh; }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 240px;
+      background: #2d2d2d;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      border-right: 2px solid #999;
+    }
+    .sidebar-header {
+      padding: 20px 16px;
+      border-bottom: 1px solid #555;
+    }
+    .sidebar-logo { font-size: 16px; font-weight: bold; }
+    .sidebar-user { font-size: 11px; color: #aaa; margin-top: 6px; }
+    .sidebar-section {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #888;
+      padding: 14px 16px 6px;
+    }
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      color: #ccc;
+      cursor: pointer;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+    }
+    .sidebar-item:hover { background: #444; color: #fff; }
+    .sidebar-item.active { background: #555; color: #fff; border-left: 3px solid #999; }
+    .sidebar-item .icon { width: 20px; height: 20px; background: #666; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+    .sidebar-badge {
+      margin-left: auto;
+      background: #e74c3c;
+      color: #fff;
+      padding: 1px 7px;
+      border-radius: 10px;
+      font-size: 10px;
+      font-weight: bold;
+    }
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 12px;
+      border-top: 1px solid #555;
+    }
+
+    /* MAIN */
+    .main { flex: 1; background: #fafafa; padding: 24px 32px; }
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #ddd;
+    }
+    .page-header h2 { font-size: 20px; color: #333; }
+
+    /* COMPONENTS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border: 2px solid #999;
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      background: #f5f5f5;
+      color: #333;
+    }
+    .btn-primary { background: #666; color: #fff; border-color: #555; }
+    .btn-success { background: #888; color: #fff; border-color: #777; }
+    .btn-danger { background: #999; color: #fff; border-color: #888; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    .card {
+      background: #fff;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .card-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid #ddd;
+      font-weight: bold;
+      font-size: 14px;
+      background: #f9f9f9;
+      border-radius: 6px 6px 0 0;
+    }
+    .card-body { padding: 20px; }
+
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: bold;
+      color: #555;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 14px;
+      border: 2px solid #ccc;
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: inherit;
+      background: #fafafa;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    .badge-wait { background: #ddd; color: #555; }
+    .badge-called { background: #bbb; color: #333; }
+    .badge-done { background: #eee; color: #999; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    table th {
+      text-align: left;
+      padding: 10px 14px;
+      background: #f0f0f0;
+      border-bottom: 2px solid #ccc;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #555;
+    }
+    table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #eee;
+    }
+
+    /* STATS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: #fff;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-card .stat-icon {
+      width: 40px;
+      height: 40px;
+      background: #e0e0e0;
+      border-radius: 10px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .stat-card .stat-value { font-size: 28px; font-weight: bold; color: #333; }
+    .stat-card .stat-label { font-size: 11px; color: #888; margin-top: 4px; }
+
+    /* QUEUE CARDS */
+    .queue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .queue-card {
+      background: #fff;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .queue-card.status-called { border-left: 5px solid #888; background: #f5f5f5; }
+    .queue-card .q-senha { font-size: 26px; font-weight: 900; color: #555; min-width: 70px; }
+    .queue-card .q-info { flex: 1; }
+    .queue-card .q-name { font-weight: bold; font-size: 14px; }
+    .queue-card .q-room { font-size: 12px; color: #888; }
+    .queue-card .q-time { font-size: 11px; color: #aaa; margin-top: 2px; }
+    .queue-card .q-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* REGISTER */
+    .register-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .ticket-preview {
+      background: #fff;
+      border: 2px dashed #ccc;
+      border-radius: 8px;
+      padding: 32px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+    }
+
+    /* FILTERS */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-bar .form-control { width: auto; min-width: 160px; }
+    .filter-bar .search { flex: 1; min-width: 200px; }
+
+    /* REUSE TAG */
+    .reuse-tag {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #4CAF50;
+      color: white;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      z-index: 10;
+      white-space: nowrap;
+    }
+    .new-tag {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #FF9800;
+      color: white;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      z-index: 10;
+      white-space: nowrap;
+    }
+    .relative { position: relative; }
+
+    /* SKELETON */
+    .skeleton {
+      background: linear-gradient(90deg, #eee 25%, #ddd 50%, #eee 75%);
+      background-size: 200% 100%;
+      border-radius: 4px;
+      height: 16px;
+      margin-bottom: 8px;
+    }
+
+    /* IMPROVEMENTS SECTION */
+    .improvements {
+      background: #f0fff0;
+      border: 2px solid #4CAF50;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 16px 0;
+      font-size: 12px;
+    }
+    .improvements h4 { color: #2e7d32; margin-bottom: 8px; font-size: 13px; }
+    .improvements li { margin-bottom: 4px; color: #555; }
+
+    /* PAGINATION */
+    .pagination {
+      display: flex;
+      gap: 4px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+    .pagination .page-btn {
+      padding: 6px 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 12px;
+      background: #fff;
+      cursor: pointer;
+    }
+    .pagination .page-btn.active { background: #666; color: #fff; }
+
+    /* TOAST */
+    .toast-demo {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #666;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .toast-close { background: none; border: none; color: #fff; cursor: pointer; font-size: 16px; }
+
+    /* TV SECTION WIREFRAME */
+    .tv-wireframe {
+      background: #1a1a1a;
+      color: #fff;
+      border: 2px solid #555;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 20px;
+    }
+    .tv-header {
+      background: #333;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      border-bottom: 1px solid #555;
+    }
+    .tv-body {
+      display: grid;
+      grid-template-columns: 55% 45%;
+      min-height: 300px;
+    }
+    .tv-carousel { background: #222; display: flex; align-items: center; justify-content: center; color: #777; border-right: 1px solid #444; }
+    .tv-call-area { padding: 20px; text-align: center; }
+    .tv-call-area .call-label { font-size: 11px; color: #777; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+    .tv-call-area .call-senha { font-size: 48px; font-weight: 900; }
+    .tv-call-area .call-sala { font-size: 14px; color: #ccc; margin-top: 4px; }
+    .tv-call-area .call-nome { font-size: 18px; margin-top: 8px; }
+    .tv-history { border-top: 1px solid #444; padding: 12px; }
+    .tv-history .h-label { font-size: 11px; color: #777; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; text-align: center; }
+    .tv-history-item { display: flex; justify-content: space-between; background: #333; padding: 8px 12px; border-radius: 4px; margin-bottom: 6px; font-size: 13px; }
+    .tv-footer {
+      background: #111;
+      padding: 10px 20px;
+      border-top: 1px solid #444;
+      font-size: 12px;
+      color: #ccc;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    /* SECTIONS */
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* TABS for section switching */
+    .demo-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 24px;
+      border-bottom: 2px solid #ccc;
+      flex-wrap: wrap;
+    }
+    .demo-tab {
+      padding: 10px 20px;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: #888;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+    }
+    .demo-tab.active { color: #333; border-bottom-color: #555; font-weight: bold; }
+
+    /* ACCESSIBLE LABEL */
+    .a11y-note {
+      font-size: 10px;
+      color: #999;
+      font-style: italic;
+      margin-top: 2px;
+    }
+
+    /* CONFIRM MODAL */
+    .confirm-modal {
+      background: #fff;
+      border: 2px solid #ccc;
+      border-radius: 12px;
+      padding: 24px;
+      width: 360px;
+      margin: 20px auto;
+      text-align: center;
+    }
+    .confirm-modal h3 { margin-bottom: 8px; font-size: 16px; }
+    .confirm-modal p { font-size: 13px; color: #666; margin-bottom: 16px; }
+    .confirm-modal .actions { display: flex; gap: 10px; justify-content: center; }
+  </style>
+</head>
+<body>
+  <div class="wireframe-title">
+    <h1>FluxoPaciente — Wireframe de Redesign</h1>
+    <p>Abordagem balanceada: melhorias de contraste, acessibilidade, responsividade e UX</p>
+  </div>
+
+  <!-- Tab Navigation to switch between page wireframes -->
+  <div style="background:#f5f5f5; padding: 8px 24px; border-bottom: 1px solid #ddd;">
+    <div class="demo-tabs" style="border:none;margin:0">
+      <button class="demo-tab active" onclick="showPage('admin')">Painel Admin</button>
+      <button class="demo-tab" onclick="showPage('login')">Login</button>
+      <button class="demo-tab" onclick="showPage('tv')">TV Recepção</button>
+      <button class="demo-tab" onclick="showPage('improvements')">Melhorias Propostas</button>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN PAGE ==================== -->
+  <div id="page-admin" class="section active">
+    <div class="app-layout">
+      <!-- SIDEBAR - REDESIGNED WITH DARK BG & PROPER CONTRAST -->
+      <!-- REUSABLE: Sidebar from views/admin.html -->
+      <div class="relative">
+        <span class="reuse-tag" title="views/admin.html sidebar">[REUSE] Sidebar</span>
+        <aside class="sidebar">
+          <div class="sidebar-header">
+            <div class="sidebar-logo">[Icon] FluxoPaciente</div>
+            <div class="sidebar-user">Logado como: <strong>admMaster</strong></div>
+          </div>
+
+          <div class="sidebar-section">Recepção</div>
+          <button class="sidebar-item active" onclick="showSection('cadastro')">
+            <span class="icon">C</span> Cadastrar Paciente
+          </button>
+          <button class="sidebar-item" onclick="showSection('fila')">
+            <span class="icon">F</span> Fila de Espera
+            <span class="sidebar-badge" id="demoBadge" style="display:none">3</span>
+          </button>
+
+          <div class="sidebar-section">Administração</div>
+          <button class="sidebar-item" onclick="showSection('dashboard')">
+            <span class="icon">D</span> Dashboard
+          </button>
+          <button class="sidebar-item" onclick="showSection('salas')">
+            <span class="icon">S</span> Salas
+          </button>
+          <button class="sidebar-item" onclick="showSection('slides')">
+            <span class="icon">T</span> Slides TV
+          </button>
+          <button class="sidebar-item" onclick="showSection('relatorios')">
+            <span class="icon">R</span> Relatórios
+          </button>
+
+          <div class="sidebar-footer">
+            <button class="sidebar-item">
+              <span class="icon">X</span> Sair
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <main class="main">
+        <!-- ===== CADASTRO ===== -->
+        <div id="sec-cadastro" class="section active">
+          <div class="page-header">
+            <h2>[Icon] Cadastrar Paciente</h2>
+          </div>
+
+          <div class="register-layout">
+            <!-- REUSABLE: Form from views/admin.html -->
+            <div class="relative">
+              <span class="reuse-tag" title="views/admin.html #formCadastro">[REUSE] CadastroForm</span>
+              <div class="card">
+                <div class="card-body">
+                  <div class="form-group">
+                    <label for="wf-nome">Nome Completo *</label>
+                    <input type="text" id="wf-nome" class="form-control" placeholder="Nome do paciente">
+                  </div>
+                  <div class="form-group">
+                    <label for="wf-sala">Sala / Consultório *</label>
+                    <select id="wf-sala" class="form-control">
+                      <option>Selecione a sala...</option>
+                      <option>Consultório 1</option>
+                      <option>Consultório 2</option>
+                    </select>
+                  </div>
+                  <button class="btn btn-primary" style="width:100%">[Icon] Gerar Ficha</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ticket-preview">
+              <div style="color:#999; font-size: 36px;">[Ticket]</div>
+              <p style="color:#999; font-size: 13px; margin-top: 8px;">A ficha aparecerá aqui após o cadastro</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== FILA ===== -->
+        <div id="sec-fila" class="section">
+          <div class="page-header">
+            <h2>[Icon] Fila de Espera</h2>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-success">[Icon] Chamar Próximo</button>
+              <button class="btn">[Icon] Rechamar</button>
+              <button class="btn btn-danger btn-sm">[Icon] Resetar</button>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <select class="form-control" aria-label="Filtrar por sala">
+              <option>Todas as Salas</option>
+            </select>
+            <select class="form-control" aria-label="Filtrar por status">
+              <option>Todos</option>
+              <option>Aguardando</option>
+              <option>Chamado</option>
+            </select>
+          </div>
+
+          <!-- NEW COMPONENT: QueueCard with wait time indicator -->
+          <div class="queue-grid">
+            <div class="relative">
+              <span class="new-tag" title="Novo: QueueCard com tempo de espera">[NEW] QueueCard</span>
+              <div class="queue-card">
+                <div class="q-senha">A001</div>
+                <div class="q-info">
+                  <div class="q-name">Maria Silva</div>
+                  <div class="q-room">[Pin] Consultório 1</div>
+                  <div class="q-time">Esperando há 12 min</div>
+                  <span class="badge badge-wait">AGUARDANDO</span>
+                </div>
+                <div class="q-actions">
+                  <button class="btn btn-sm btn-success">Chamar</button>
+                  <button class="btn btn-sm btn-danger">Excluir</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="queue-card status-called">
+              <div class="q-senha">A002</div>
+              <div class="q-info">
+                <div class="q-name">João Santos</div>
+                <div class="q-room">[Pin] Consultório 2</div>
+                <div class="q-time">Chamado há 2 min</div>
+                <span class="badge badge-called">CHAMADO</span>
+              </div>
+              <div class="q-actions">
+                <button class="btn btn-sm btn-primary">Atendido</button>
+                <button class="btn btn-sm">Rechamar</button>
+                <button class="btn btn-sm btn-danger">Excluir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== DASHBOARD ===== -->
+        <div id="sec-dashboard" class="section">
+          <div class="page-header">
+            <h2>[Icon] Dashboard do Dia</h2>
+          </div>
+
+          <div class="stats-grid">
+            <div class="relative">
+              <span class="reuse-tag" title="public/css/common.css .stat-card">[REUSE] StatCard</span>
+              <div class="stat-card">
+                <div class="stat-icon">[IC]</div>
+                <div class="stat-value">15</div>
+                <div class="stat-label">Total de Fichas</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">[IC]</div>
+              <div class="stat-value">5</div>
+              <div class="stat-label">Aguardando</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">[IC]</div>
+              <div class="stat-value">8</div>
+              <div class="stat-label">Atendidos</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">[IC]</div>
+              <div class="stat-value">12 min</div>
+              <div class="stat-label">Tempo Médio</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">Pacientes por Sala</div>
+            <div class="card-body" style="height: 200px; display: flex; align-items: flex-end; gap: 20px; justify-content: center; padding-bottom: 40px;">
+              <div style="text-align:center">
+                <div style="width:40px; background:#999; height:120px; border-radius:6px 6px 0 0; margin: 0 auto;"></div>
+                <div style="font-size:11px; color:#888; margin-top:6px;">Sala 1</div>
+                <div style="font-size:13px; font-weight:bold;">8</div>
+              </div>
+              <div style="text-align:center">
+                <div style="width:40px; background:#bbb; height:70px; border-radius:6px 6px 0 0; margin: 0 auto;"></div>
+                <div style="font-size:11px; color:#888; margin-top:6px;">Sala 2</div>
+                <div style="font-size:13px; font-weight:bold;">5</div>
+              </div>
+              <div style="text-align:center">
+                <div style="width:40px; background:#ddd; height:30px; border-radius:6px 6px 0 0; margin: 0 auto;"></div>
+                <div style="font-size:11px; color:#888; margin-top:6px;">Sala 3</div>
+                <div style="font-size:13px; font-weight:bold;">2</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== RELATÓRIOS ===== -->
+        <div id="sec-relatorios" class="section">
+          <div class="page-header">
+            <h2>[Icon] Relatórios</h2>
+            <button class="btn btn-success">[Icon] Exportar Excel</button>
+          </div>
+
+          <div class="filter-bar">
+            <input class="form-control search" placeholder="Buscar por nome ou senha..." aria-label="Buscar paciente">
+            <select class="form-control" aria-label="Filtrar por sala"><option>Todas as Salas</option></select>
+            <select class="form-control" aria-label="Filtrar por status"><option>Todos</option></select>
+          </div>
+          <div class="filter-bar">
+            <label for="wf-de" style="font-size:12px;font-weight:bold;color:#555;">De:</label>
+            <input type="date" id="wf-de" class="form-control" aria-label="Data inicial" style="width:auto">
+            <label for="wf-ate" style="font-size:12px;font-weight:bold;color:#555;">Até:</label>
+            <input type="date" id="wf-ate" class="form-control" aria-label="Data final" style="width:auto">
+            <div style="display:flex;gap:4px">
+              <button class="btn btn-sm btn-primary">Hoje</button>
+              <button class="btn btn-sm">Semana</button>
+              <button class="btn btn-sm">Mês</button>
+              <button class="btn btn-sm">Todos</button>
+            </div>
+          </div>
+
+          <!-- NEW: Table with proper headers + pagination -->
+          <div class="relative">
+            <span class="new-tag" title="Novo: Tabela com paginação">[NEW] PaginatedTable</span>
+            <div class="card">
+              <div style="overflow-x:auto">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Senha</th>
+                      <th>Nome</th>
+                      <th>Sala</th>
+                      <th>Status</th>
+                      <th>Cadastro</th>
+                      <th>Chamada</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>A003</strong></td>
+                      <td>Laio V. Bomfim</td>
+                      <td>Sala Médico 2</td>
+                      <td><span class="badge badge-called">CHAMADO</span></td>
+                      <td>15:12</td>
+                      <td>15:37</td>
+                      <td>
+                        <button class="btn btn-sm">[✓]</button>
+                        <button class="btn btn-sm btn-danger">[X]</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>A002</strong></td>
+                      <td>Karen K.</td>
+                      <td>Coordenação</td>
+                      <td><span class="badge badge-done">ATENDIDO</span></td>
+                      <td>13:40</td>
+                      <td>13:40</td>
+                      <td>
+                        <button class="btn btn-sm btn-danger">[X]</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="pagination">
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">»</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== SALAS ===== -->
+        <div id="sec-salas" class="section">
+          <div class="page-header">
+            <h2>[Icon] Gerenciar Salas</h2>
+            <button class="btn btn-primary">+ Nova Sala</button>
+          </div>
+          <div class="card">
+            <div style="overflow-x:auto">
+              <table>
+                <thead><tr><th>Nome</th><th>Descrição</th><th>Status</th><th>Aguardando</th><th>Ações</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Consultório 1</strong></td>
+                    <td>Dr. Pedro - Clínico</td>
+                    <td><span class="badge badge-called">ATIVA</span></td>
+                    <td>2</td>
+                    <td>
+                      <button class="btn btn-sm">[Edit]</button>
+                      <button class="btn btn-sm">[Pause]</button>
+                      <button class="btn btn-sm btn-danger">[Del]</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== SLIDES ===== -->
+        <div id="sec-slides" class="section">
+          <div class="page-header">
+            <h2>[Icon] Slides da TV</h2>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <div class="form-group">
+                <label for="wf-clinica">Nome da Clínica (exibido na TV)</label>
+                <div style="display:flex;gap:10px">
+                  <input type="text" id="wf-clinica" class="form-control" placeholder="Ex: Clínica São Lucas" style="flex:1">
+                  <button class="btn btn-primary">Salvar</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="wf-msg">Mensagem do Rodapé da TV</label>
+                <div style="display:flex;gap:10px">
+                  <input type="text" id="wf-msg" class="form-control" placeholder="Ex: Aguarde ser chamado" style="flex:1">
+                  <button class="btn btn-primary">Salvar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <div style="border:2px dashed #ccc; border-radius:8px; padding:40px; text-align:center; background:#fafafa;">
+                <div style="font-size:32px;color:#ccc">[Upload]</div>
+                <p style="color:#999;font-size:13px;margin-top:8px">Arraste imagens ou vídeos aqui</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW: Confirmation Modal instead of confirm() -->
+        <div class="relative" style="margin-top: 20px;">
+          <span class="new-tag" title="Novo: Modal de confirmação customizado">[NEW] ConfirmModal</span>
+          <div class="confirm-modal">
+            <h3>⚠️ Confirmar Ação</h3>
+            <p>Tem certeza que deseja resetar todas as senhas do dia? Esta ação não pode ser desfeita.</p>
+            <div class="actions">
+              <button class="btn">Cancelar</button>
+              <button class="btn btn-danger">Confirmar</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== LOGIN PAGE ==================== -->
+  <div id="page-login" class="section">
+    <div style="display:flex;justify-content:center;align-items:center;min-height:80vh;background:#f5f5f5;padding:24px">
+      <div class="relative">
+        <span class="reuse-tag" title="views/login.html">[REUSE] LoginCard</span>
+        <div class="card" style="max-width:380px;width:100%;text-align:center;padding:40px 32px">
+          <div style="font-size:36px; margin-bottom: 8px;">[Logo]</div>
+          <h2 style="font-size:20px;margin-bottom:4px">FluxoPaciente</h2>
+          <p style="font-size:12px;color:#888;margin-bottom:24px">Sistema de Gestão de Fluxo de Pacientes</p>
+
+          <div class="form-group" style="text-align:left">
+            <label for="wf-user">Usuário</label>
+            <input type="text" id="wf-user" class="form-control" placeholder="Digite seu usuário" autocomplete="username">
+          </div>
+          <div class="form-group" style="text-align:left">
+            <label for="wf-pass">Senha</label>
+            <input type="password" id="wf-pass" class="form-control" placeholder="Digite sua senha" autocomplete="current-password">
+          </div>
+          <button class="btn btn-primary" style="width:100%">Entrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TV PAGE ==================== -->
+  <div id="page-tv" class="section">
+    <div style="padding:24px 32px">
+      <h2 style="margin-bottom:16px">TV da Recepção (Redesign)</h2>
+      <div class="improvements">
+        <h4>Melhorias na TV</h4>
+        <ul style="padding-left:20px">
+          <li>Substituir &lt;marquee&gt; por animação CSS (elemento depreciado)</li>
+          <li>Usar mesma font-family (Inter) para consistência</li>
+          <li>Texto "Sala da Coordenação" não deve truncar</li>
+          <li>Adicionar acessibilidade com role="status" e aria-live</li>
+        </ul>
+      </div>
+
+      <div class="relative">
+        <span class="new-tag" title="Novo: TV com CSS scroll em vez de marquee">[NEW] TVFooterScroll</span>
+        <div class="tv-wireframe">
+          <div class="tv-header">
+            <span>[Logo] Clínica FluxoPaciente</span>
+            <span>Boa tarde • Quarta-feira, 11 de Fev de 2026, 15:30</span>
+          </div>
+          <div class="tv-body">
+            <div class="tv-carousel">[Carousel: Slides / Vídeos / YouTube]</div>
+            <div>
+              <div class="tv-call-area" role="status" aria-live="polite">
+                <div class="call-label">Senha Atual</div>
+                <div class="call-senha">A003</div>
+                <div class="call-sala">Consultório 1</div>
+                <div class="call-nome">Maria Silva</div>
+              </div>
+              <div class="tv-history">
+                <div class="h-label">Últimas Chamadas</div>
+                <div class="tv-history-item">
+                  <span>A002</span>
+                  <span>João Santos</span>
+                  <span>Sala 2</span>
+                </div>
+                <div class="tv-history-item">
+                  <span>A001</span>
+                  <span>Ana Costa</span>
+                  <span>Sala 1</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tv-footer">
+            <!-- CSS animation scroll instead of deprecated marquee -->
+            <span style="display:inline-block;">Aguarde ser chamado • Mantenha o silêncio • Horário: 08:00 às 18:00 ————</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== IMPROVEMENTS PAGE ==================== -->
+  <div id="page-improvements" class="section">
+    <div style="padding:24px 32px; max-width: 800px; margin: 0 auto;">
+      <h2 style="margin-bottom:20px">Resumo das Melhorias Propostas</h2>
+
+      <div class="improvements">
+        <h4>🔴 Críticas (Acessibilidade)</h4>
+        <ul style="padding-left:20px">
+          <li><strong>Sidebar sem contraste</strong>: Texto #CBD5E1 sobre fundo branco (1.48:1). Solução: usar fundo escuro ou texto mais escuro.</li>
+          <li><strong>Campos sem label</strong>: Inputs de data e selects sem label/aria-label. Adicionar labels.</li>
+          <li><strong>Cabeçalhos de tabela</strong>: #94A3B8 sobre #F8FAFC (2.45:1). Usar cor mais escura.</li>
+        </ul>
+      </div>
+
+      <div class="improvements" style="background:#fffaf0;border-color:#FF9800;">
+        <h4 style="color:#e65100">🟠 Alta Prioridade (UX)</h4>
+        <ul style="padding-left:20px">
+          <li><strong>Tag &lt;marquee&gt; depreciada</strong>: Substituir por animação CSS na TV</li>
+          <li><strong>Sem paginação</strong>: Tabela de relatórios pode crescer indefinidamente</li>
+          <li><strong>Sem feedback de loading</strong>: Adicionar skeletons/spinners</li>
+          <li><strong>confirm() nativo</strong>: Substituir por modal customizado</li>
+        </ul>
+      </div>
+
+      <div class="improvements" style="background:#fffff0;border-color:#FFD700;">
+        <h4 style="color:#827717">🟡 Média (Design & Consistência)</h4>
+        <ul style="padding-left:20px">
+          <li><strong>Variáveis CSS indefinidas</strong>: --text-white, --sidebar-hover, --sidebar-active, --input-bg</li>
+          <li><strong>Font-family inconsistente</strong>: TV usa Segoe UI; admin usa Inter</li>
+          <li><strong>Emojis como ícones</strong>: Renderizam diferente em cada OS. Usar SVGs.</li>
+          <li><strong>loadRelatorio() duplicado</strong>: Chamado 2x no init</li>
+          <li><strong>Duplicação de .stat-card</strong>: Definido em common.css e admin.css com valores conflitantes</li>
+        </ul>
+      </div>
+
+      <div class="improvements" style="background:#f5f5f5;border-color:#999;">
+        <h4 style="color:#555">⚪ Baixa (Nice-to-have)</h4>
+        <ul style="padding-left:20px">
+          <li><strong>Badge "0"</strong>: Ocultar quando vazio</li>
+          <li><strong>Toast sem botão fechar</strong>: Adicionar [x] para fechar manualmente</li>
+          <li><strong>Tempo de espera na fila</strong>: Mostrar há quanto tempo cada paciente espera</li>
+          <li><strong>Favicon ausente</strong>: Erro 404 no console</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast demo -->
+  <div class="relative" style="position:fixed;bottom:24px;right:24px">
+    <span class="new-tag" title="Novo: Toast com botão fechar">[NEW] DismissableToast</span>
+    <div class="toast-demo" id="demoToast">
+      [✓] Paciente cadastrado com sucesso!
+      <button class="toast-close" onclick="document.getElementById('demoToast').style.display='none'">✕</button>
+    </div>
+  </div>
+
+  <script>
+    function showPage(page) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+      document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    function showSection(section) {
+      // Only toggle within admin page
+      document.querySelectorAll('#page-admin .main .section').forEach(s => s.classList.remove('active'));
+      document.getElementById('sec-' + section)?.classList.add('active');
+      document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+      event.target.closest('.sidebar-item')?.classList.add('active');
+    }
+  </script>
+</body>
+</html>
