@@ -1,52 +1,37 @@
 [
   {
     "id": "TC001",
-    "title": "auth api login functionality",
-    "description": "Test the /api/auth/login endpoint to verify user login with valid and invalid credentials, ensuring proper authentication and session creation."
+    "title": "test user authentication with role based access",
+    "description": "Verify that users can log in with valid credentials and are assigned the correct roles (Reception, Admin, AdminMaster). Ensure that role-based access control restricts or allows access to features accordingly."
   },
   {
     "id": "TC002",
-    "title": "auth api logout functionality",
-    "description": "Test the /api/auth/logout endpoint to verify that user sessions are properly terminated and logout is handled securely."
+    "title": "test patient registration and queue management",
+    "description": "Verify that reception staff can register patients successfully and that patients are added to the queue. Confirm that queue status updates in real-time and patients can be marked as called."
   },
   {
     "id": "TC003",
-    "title": "auth api session check",
-    "description": "Test the /api/auth/check endpoint to verify the correct status of user sessions, ensuring session validity and expiration handling."
+    "title": "test admin dashboard patient and room management",
+    "description": "Verify that admin users can access the dashboard and perform management tasks on patient records and clinic rooms according to their role permissions."
   },
   {
     "id": "TC004",
-    "title": "pacientes api list patients with filters",
-    "description": "Test the GET /api/pacientes endpoint to verify that patients are listed correctly with various filter parameters applied."
+    "title": "test clinic room crud operations",
+    "description": "Verify that clinic rooms can be created, read, updated, and deleted correctly through the API endpoints, and that changes reflect immediately in the system."
   },
   {
     "id": "TC005",
-    "title": "pacientes api create patient",
-    "description": "Test the POST /api/pacientes endpoint to verify patient creation with valid and invalid data, ensuring data validation and persistence."
+    "title": "test real time tv display and sound notifications",
+    "description": "Verify that the TV display updates in real-time to show the current queue status and that sound notifications play consistently when patients are called."
   },
   {
     "id": "TC006",
-    "title": "pacientes api delete patient",
-    "description": "Test the DELETE /api/pacientes/{id} endpoint to verify that patients can be deleted correctly and that the system updates accordingly."
+    "title": "test license expiration warnings and blocking",
+    "description": "Verify that the system checks license status regularly and issues warnings or blocks user access when the license is expired, according to the license management rules."
   },
   {
     "id": "TC007",
-    "title": "pacientes api call next patient",
-    "description": "Test the POST /api/pacientes/chamar endpoint to verify the correct calling of the next patient in the queue and real-time transmission of the call."
-  },
-  {
-    "id": "TC008",
-    "title": "pacientes api reset daily queue",
-    "description": "Test the POST /api/pacientes/reset endpoint to verify that the daily queue reset works correctly and is restricted to Master/Coord users."
-  },
-  {
-    "id": "TC009",
-    "title": "salas api create room with permissions",
-    "description": "Test the POST /api/salas endpoint to verify room creation functionality and ensure it is restricted to Master/Coord users."
-  },
-  {
-    "id": "TC010",
-    "title": "slides api upload slide with permissions",
-    "description": "Test the POST /api/slides/upload endpoint to verify slide upload functionality and ensure it is restricted to Master/Coord users."
+    "title": "test system security and unauthorized access prevention",
+    "description": "Verify that unauthorized users cannot access protected endpoints or sensitive patient data, ensuring system security and data protection."
   }
 ]

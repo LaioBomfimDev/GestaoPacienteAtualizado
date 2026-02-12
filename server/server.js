@@ -51,6 +51,12 @@ app.use(express.json());                                           // Parse de J
 app.use(express.urlencoded({ extended: true }));                   // Parse de formulários
 app.use(express.static(path.join(__dirname, '..', 'public')));    // Arquivos estáticos (CSS, JS, imagens)
 
+// Security Headers
+const helmet = require('helmet');
+app.use(helmet({
+    contentSecurityPolicy: false, // Desabilitado por enquanto para evitar quebra de scripts inline/CDNs
+}));
+
 // Compartilha sessão do Express com o Socket.IO
 io.engine.use(sessionMiddleware);
 
@@ -306,8 +312,8 @@ server.listen(PORT, HOST, () => {
     console.log(`║   TV:      http://localhost:${PORT}/tv            ║`);
     console.log('╠══════════════════════════════════════════════╣');
     console.log('║   Logins:                                            ║');
-    console.log('║   - admMaster  (Senha: L@iolindo10*)                 ║');
-    console.log('║   - admCoord01 (Senha: sesauadm@estagio1)            ║');
-    console.log('║   - usoRecep01 (Senha: sesau@estagio1)               ║');
+    console.log('║   - admMaster                                        ║');
+    console.log('║   - admCoord01                                       ║');
+    console.log('║   - usoRecep01                                       ║');
     console.log('╚══════════════════════════════════════════════╝\n');
 });

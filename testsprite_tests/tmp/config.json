@@ -1,12 +1,13 @@
 {
   "status": "commited",
-  "type": "frontend",
+  "type": "backend",
   "scope": "codebase",
   "localEndpoint": "http://localhost:3000",
-  "loginUser": "admMaster",
-  "loginPassword": "L@iolindo10*",
+  "backendAuthType": "basic token",
+  "backendUsername": "admMaster",
+  "backendPassword": "L@iolindo10*",
   "executionArgs": {
-    "projectName": "FluxoPaciente_FrontFinal",
+    "projectName": "FluxoPaciente",
     "projectPath": "c:\\Users\\m\\Documents\\FluxoPaciente",
     "testIds": [
       "TC001",
@@ -14,9 +15,10 @@
       "TC003",
       "TC004",
       "TC005",
-      "TC006"
+      "TC006",
+      "TC007"
     ],
-    "additionalInstruction": "Execute frontend verification tests for all roles. \nCredentials: \n- AdminMaster: admMaster / L@iolindo10*\n- Coordenador: admCoord01 / sesauadm@estagio1\n- Recepção: usoRecep01 / sesau@estagio1\n\nVerify:\n1. Master sees 'Licença' tab.\n2. Coordenador does NOT see 'Licença' tab and CANNOT edit clinic name or footer in slides.\n3. Recepção only sees 'Cadastro' and 'Fila', and DOES NOT see 'Resetar Senha' button.\n4. Smooth transitions (fade-in) and ARIA labels.\n",
+    "additionalInstruction": "Execute all test cases. Pay special attention to:\n1. TC007: Check if unauthorized users can access /api/pacientes or /api/salas [POST/PUT/DELETE].\n2. Verify role isolation: Coordenador cannot edit 'nome_clinica'.\n3. Note that the system uses SHA-256 hashing without salt, which is a security finding to be reported in the results.\n4. Check for session fixation or session hijack vulnerabilities if possible.\n",
     "envs": {
       "API_KEY": "sk-user-PMaLraQ9hugIOK1AtuFqTd8KiS1Bi06OmRtp2EbSDSK6dWRPS07NoUvDUPp6h1AH7Y_ajJ5PZfXbyebeCQ4OZcq2-TVfnQ6y3vmwhu958zsO02u_ubVH4NiDA-Hsio9xO0E"
     }

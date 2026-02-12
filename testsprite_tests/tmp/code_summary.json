@@ -1,63 +1,85 @@
 {
     "tech_stack": [
-        "HTML",
-        "Vanilla CSS",
-        "JavaScript",
-        "Node.js",
-        "SQLite"
+        "javascript",
+        "express",
+        "sqlite",
+        "node.js",
+        "socket.io"
     ],
     "features": [
         {
-            "name": "Authentication",
-            "description": "User login and session management",
+            "name": "Auth API",
+            "description": "Endpoints for login, logout, and session check.",
             "files": [
-                "views/login.html",
-                "server/routes/auth.js",
-                "public/js/admin.js"
-            ]
+                "server/routes/auth.js"
+            ],
+            "api_doc": {
+                "openapi": "3.0.0",
+                "info": {
+                    "title": "Auth API",
+                    "version": "1.0.0"
+                },
+                "paths": {
+                    "/api/auth/login": {
+                        "post": {
+                            "requestBody": {
+                                "content": {
+                                    "application/json": {
+                                        "schema": {
+                                            "type": "object",
+                                            "properties": {
+                                                "username": {
+                                                    "type": "string"
+                                                },
+                                                "senha": {
+                                                    "type": "string"
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "responses": {
+                                "200": {
+                                    "description": "OK"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         },
         {
-            "name": "Admin Dashboard",
-            "description": "Main interface for patient and room management with RBAC",
+            "name": "Pacientes API",
+            "description": "CRUD for patients and queue management.",
             "files": [
-                "views/admin.html",
-                "public/js/admin.js",
-                "public/css/admin.css"
-            ]
-        },
-        {
-            "name": "Room Management",
-            "description": "CRUD for clinic rooms",
-            "files": [
-                "server/routes/salas.js",
-                "public/js/admin.js"
-            ]
-        },
-        {
-            "name": "Patient Management",
-            "description": "Patient registration and queue control",
-            "files": [
-                "server/routes/pacientes.js",
-                "public/js/admin.js"
-            ]
-        },
-        {
-            "name": "TV Display",
-            "description": "Real-time queue display with sound notifications",
-            "files": [
-                "views/tv.html",
-                "public/js/tv.js",
-                "public/css/tv.css"
-            ]
-        },
-        {
-            "name": "License System",
-            "description": "License expiration warnings and administrative blocking",
-            "files": [
-                "server/middleware/auth.js",
-                "public/js/admin.js",
-                "public/js/license.js"
-            ]
+                "server/routes/pacientes.js"
+            ],
+            "api_doc": {
+                "openapi": "3.0.0",
+                "info": {
+                    "title": "Pacientes API",
+                    "version": "1.0.0"
+                },
+                "paths": {
+                    "/api/pacientes": {
+                        "get": {
+                            "responses": {
+                                "200": {
+                                    "description": "OK"
+                                }
+                            }
+                        },
+                        "post": {
+                            "responses": {
+                                "200": {
+                                    "description": "OK"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     ]
 }
